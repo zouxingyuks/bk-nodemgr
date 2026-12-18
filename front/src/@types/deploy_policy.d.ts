@@ -70,9 +70,50 @@ export interface SpecifyPluginSubConfigTemplateParam {
   custom_config_context: Record<string, any>;
 }
 
+// 将源插件的运行信息映射为目标子配置的模板变量，空值表示不映射。
+export interface PluginInfoFieldMapping {
+  // 源插件 bind IP 对应的目标模板变量名。
+  bind_ip: string;
+  // 源插件 bind port 对应的目标模板变量名。
+  bind_port: string;
+}
+
+// 必需的目标插件子配置声明；每个源插件为每个模板生成一份配置。
+export interface ApplyPluginSubConfigParam {
+  // 接收子配置的已安装插件名称。
+  plugin_name: string;
+  // 非空子配置模板列表，每项必须指定 template_name 且不能是主配置。
+  config_files_detail: PluginConfigDetail[];
+  // 目标子配置渲染上下文，与源插件上下文独立。
+  custom_config_context: Record<string, any>;
+  plugin_info_field_mapping: PluginInfoFieldMapping;
+}
+
+// 在 scope 目标部署指定插件包，并将源插件信息用于目标插件子配置。
+export interface SpecifyPluginPkgAndApplySubConfigParam {
+  plugin_pkg_name: string;
+  version: string;
+  custom_config_context: Record<string, any>;
+  // 必需的目标子配置声明。
+  apply_plugin_sub_config: ApplyPluginSubConfigParam;
+}
+
+// 将源插件包投射至承载主机，并将源插件信息用于目标插件子配置。
+export interface ProjectPluginPkgToHostsAndApplySubConfigParam {
+  plugin_pkg_name: string;
+  version: string;
+  custom_config_context: Record<string, any>;
+  // 源插件进程实际运行的承载主机 ID 列表。
+  placement_host_ids: number[];
+  // 必需的目标子配置声明。
+  apply_plugin_sub_config: ApplyPluginSubConfigParam;
+}
+
 // DeploySpec describes the spec of deploy policy.
 export interface DeploySpec {
   type: string;
+  // 参数结构由 type 决定；两个组合 spec 分别参见 SpecifyPluginPkgAndApplySubConfigParam
+  // 和 ProjectPluginPkgToHostsAndApplySubConfigParam。
   param: Record<string, any>;
 }
 

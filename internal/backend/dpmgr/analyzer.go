@@ -61,6 +61,7 @@ func (analyzer *Analyzer) Analyze(nCtx contextx.IContext, units ...*DeployUnit) 
 	for _, unit := range units {
 		for specIndex, spec := range unit.Specs {
 			params := &AnalyzeParams{
+				specIndex:      specIndex,
 				DeployPolicyID: unit.DeployPolicyID,
 				Spec:           spec,
 				Targets:        unit.Targets,
@@ -96,6 +97,8 @@ func (analyzer *Analyzer) analyze(nCtx contextx.IContext, params *AnalyzeParams)
 	[]*ChangeTask, error) {
 
 	switch params.Spec.Type() {
+	case types.DeploySpecTypeSpecifyPluginPkgAndApplySubConfig, types.DeploySpecTypeProjectPluginPkgToHostsAndApplySubConfig:
+		return analyzer.analyzeCompositePluginSubConfig(nCtx, params)
 	case types.DeploySpecTypeSpecifyPlugin:
 		return analyzer.analyzeSpecifyPlugin(nCtx, params)
 	case types.DeploySpecTypeSpecifyPluginSubConfig:

@@ -77,6 +77,28 @@ graph TD
 - 插件名称仍按 `{plugin_pkg_name}_{deploy_policy_id}_{remote_module_id}_{remote_host_id}` 生成。
 - 当 remote target 是主机粒度时，`remote_module_id` 使用 `0`。
 
+### specify_plugin_pkg_and_apply_sub_config
+
+组合声明源插件包实例及目标插件子配置。源参数 `plugin_pkg_name`、`version`、`custom_config_context` 与 `specify_plugin_pkg` 相同，保持平铺；必填的 `apply_plugin_sub_config` 描述接收子配置的已安装插件，不改变旧 spec 的语义。
+
+### project_plugin_pkg_to_hosts_and_apply_sub_config
+
+组合声明投射到承载主机的源插件包实例及目标插件子配置。源参数与 `project_plugin_pkg_to_hosts` 相同，包含平铺的 `plugin_pkg_name`、`version`、`custom_config_context`、`placement_host_ids`；必填的 `apply_plugin_sub_config` 描述接收子配置的已安装插件。
+
+#### apply_plugin_sub_config
+
+两个组合 spec 共用以下嵌套参数：
+
+| 字段 | 含义 |
+| --- | --- |
+| `plugin_name` | 接收子配置的已安装插件名称，必填；不是源插件实例名称 |
+| `config_files_detail` | 非空子配置模板列表；每项必须有 `template_name`，且 `is_main_config` 必须为 `false` |
+| `custom_config_context` | 目标子配置模板的自定义渲染上下文，与源插件包的上下文分别声明 |
+| `plugin_info_field_mapping.bind_ip` | 目标子配置渲染上下文中接收源插件 BindIP 的字段名；空字符串表示不映射 |
+| `plugin_info_field_mapping.bind_port` | 目标子配置渲染上下文中接收源插件 BindPort 的字段名；空字符串表示不映射 |
+
+每个源目标、每个模板生成一份子配置，不扩展为多配置实例。目标插件必须已经存在，组合 spec 不负责安装或升级该目标插件。源声明和目标子配置属于同一个组合声明，调用方不提供独立的 `set` 参数。
+
 ### project_plugin_config_template_to_hosts
 
 投射配置模板到指定插件所在主机。scope 计算出的目标主机/服务实例作为 source target，用于派生配置文件身份；配置文件实际声明到已存在的 `plugin_name` 对应插件进程所在主机上。该 spec 只管理配置文件，不安装插件、不升级插件，也不选择插件包或插件版本。

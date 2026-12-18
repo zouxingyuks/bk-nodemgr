@@ -37,6 +37,8 @@ type OperParamComposeProjectedPluginSubConfigs struct {
 	HostID          int64                                `json:"host_id"`
 	SourceTokens    []string                             `json:"source_tokens"`
 	SourceOperation types.PluginSubConfigSourceOperation `json:"source_operation"`
+	// SourceOperations follows SourceTokens order; SourceOperation must be empty when provided.
+	SourceOperations []types.PluginSubConfigSourceOperation `json:"source_operations,omitempty"`
 }
 
 // NewOperComposeProjectedPluginSubConfigs creates a batch source preparation and sequential target operation.

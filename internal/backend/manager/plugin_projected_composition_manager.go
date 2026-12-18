@@ -79,7 +79,7 @@ func (mgr *Manager) LaunchComposeProjectedPluginSubConfigs(
 	}
 	def := plugin.NewOperComposeProjectedPluginSubConfigs(plugin.OperParamComposeProjectedPluginSubConfigs{
 		TenantID: nCtx.TenantID(), HostID: param.HostID, Operator: param.Operator,
-		SourceTokens: tokens, SourceOperation: param.SourceOperation,
+		SourceTokens: tokens, SourceOperation: param.SourceOperation, SourceOperations: param.SourceOperations,
 	})
 	if _, err := triggerCtl.CreateOperation(nCtx, def, def.DefaultParameters()); err != nil {
 		return "", fmt.Errorf("failed to create projection operation: %w", err)
@@ -96,7 +96,8 @@ func validateProjectionDeployments(nCtx contextx.IContext, param types.ComposePr
 	if nCtx.TenantID() == "" || param.HostID <= 0 {
 		return fmt.Errorf("projection tenant and execution host are required")
 	}
-	if err := param.SourceOperation.Validate(); err != nil {
+	if err := types.ValidatePluginSubConfigSourceOperations(param.SourceOperation, param.SourceOperations,
+		len(param.PluginDeployments)); err != nil {
 		return err
 	}
 	if err := validateCompositionDeployments(nCtx, param.PluginDeployments); err != nil {

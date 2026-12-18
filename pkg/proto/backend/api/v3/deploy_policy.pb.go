@@ -634,6 +634,282 @@ func (x *SpecifyPluginSubConfigTemplateParam) GetCustomConfigContext() *structpb
 	return nil
 }
 
+// 将源插件的运行信息映射为目标子配置的模板变量，空值表示不映射。
+type PluginInfoFieldMapping struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 源插件 bind IP 对应的目标模板变量名。
+	BindIp string `protobuf:"bytes,1,opt,name=bind_ip,json=bindIp,proto3" json:"bind_ip"`
+	// 源插件 bind port 对应的目标模板变量名。
+	BindPort      string `protobuf:"bytes,2,opt,name=bind_port,json=bindPort,proto3" json:"bind_port"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PluginInfoFieldMapping) Reset() {
+	*x = PluginInfoFieldMapping{}
+	mi := &file_deploy_policy_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PluginInfoFieldMapping) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PluginInfoFieldMapping) ProtoMessage() {}
+
+func (x *PluginInfoFieldMapping) ProtoReflect() protoreflect.Message {
+	mi := &file_deploy_policy_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PluginInfoFieldMapping.ProtoReflect.Descriptor instead.
+func (*PluginInfoFieldMapping) Descriptor() ([]byte, []int) {
+	return file_deploy_policy_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *PluginInfoFieldMapping) GetBindIp() string {
+	if x != nil {
+		return x.BindIp
+	}
+	return ""
+}
+
+func (x *PluginInfoFieldMapping) GetBindPort() string {
+	if x != nil {
+		return x.BindPort
+	}
+	return ""
+}
+
+// 必需的目标插件子配置声明；每个源插件为每个模板生成一份配置。
+type ApplyPluginSubConfigParam struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 接收子配置的已安装插件名称。
+	PluginName string `protobuf:"bytes,1,opt,name=plugin_name,json=pluginName,proto3" json:"plugin_name"`
+	// 非空子配置模板列表，每项必须指定 template_name 且不能是主配置。
+	ConfigFilesDetail []*PluginConfigDetail `protobuf:"bytes,2,rep,name=config_files_detail,json=configFilesDetail,proto3" json:"config_files_detail"`
+	// 目标子配置渲染上下文，与源插件上下文独立。
+	CustomConfigContext    *structpb.Struct        `protobuf:"bytes,3,opt,name=custom_config_context,json=customConfigContext,proto3" json:"custom_config_context"`
+	PluginInfoFieldMapping *PluginInfoFieldMapping `protobuf:"bytes,4,opt,name=plugin_info_field_mapping,json=pluginInfoFieldMapping,proto3" json:"plugin_info_field_mapping"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *ApplyPluginSubConfigParam) Reset() {
+	*x = ApplyPluginSubConfigParam{}
+	mi := &file_deploy_policy_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ApplyPluginSubConfigParam) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ApplyPluginSubConfigParam) ProtoMessage() {}
+
+func (x *ApplyPluginSubConfigParam) ProtoReflect() protoreflect.Message {
+	mi := &file_deploy_policy_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ApplyPluginSubConfigParam.ProtoReflect.Descriptor instead.
+func (*ApplyPluginSubConfigParam) Descriptor() ([]byte, []int) {
+	return file_deploy_policy_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *ApplyPluginSubConfigParam) GetPluginName() string {
+	if x != nil {
+		return x.PluginName
+	}
+	return ""
+}
+
+func (x *ApplyPluginSubConfigParam) GetConfigFilesDetail() []*PluginConfigDetail {
+	if x != nil {
+		return x.ConfigFilesDetail
+	}
+	return nil
+}
+
+func (x *ApplyPluginSubConfigParam) GetCustomConfigContext() *structpb.Struct {
+	if x != nil {
+		return x.CustomConfigContext
+	}
+	return nil
+}
+
+func (x *ApplyPluginSubConfigParam) GetPluginInfoFieldMapping() *PluginInfoFieldMapping {
+	if x != nil {
+		return x.PluginInfoFieldMapping
+	}
+	return nil
+}
+
+// 在 scope 目标部署指定插件包，并将源插件信息用于目标插件子配置。
+type SpecifyPluginPkgAndApplySubConfigParam struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	PluginPkgName       string                 `protobuf:"bytes,1,opt,name=plugin_pkg_name,json=pluginPkgName,proto3" json:"plugin_pkg_name"`
+	Version             string                 `protobuf:"bytes,2,opt,name=version,proto3" json:"version"`
+	CustomConfigContext *structpb.Struct       `protobuf:"bytes,3,opt,name=custom_config_context,json=customConfigContext,proto3" json:"custom_config_context"`
+	// 必需的目标子配置声明。
+	ApplyPluginSubConfig *ApplyPluginSubConfigParam `protobuf:"bytes,4,opt,name=apply_plugin_sub_config,json=applyPluginSubConfig,proto3" json:"apply_plugin_sub_config"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
+}
+
+func (x *SpecifyPluginPkgAndApplySubConfigParam) Reset() {
+	*x = SpecifyPluginPkgAndApplySubConfigParam{}
+	mi := &file_deploy_policy_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SpecifyPluginPkgAndApplySubConfigParam) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SpecifyPluginPkgAndApplySubConfigParam) ProtoMessage() {}
+
+func (x *SpecifyPluginPkgAndApplySubConfigParam) ProtoReflect() protoreflect.Message {
+	mi := &file_deploy_policy_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SpecifyPluginPkgAndApplySubConfigParam.ProtoReflect.Descriptor instead.
+func (*SpecifyPluginPkgAndApplySubConfigParam) Descriptor() ([]byte, []int) {
+	return file_deploy_policy_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *SpecifyPluginPkgAndApplySubConfigParam) GetPluginPkgName() string {
+	if x != nil {
+		return x.PluginPkgName
+	}
+	return ""
+}
+
+func (x *SpecifyPluginPkgAndApplySubConfigParam) GetVersion() string {
+	if x != nil {
+		return x.Version
+	}
+	return ""
+}
+
+func (x *SpecifyPluginPkgAndApplySubConfigParam) GetCustomConfigContext() *structpb.Struct {
+	if x != nil {
+		return x.CustomConfigContext
+	}
+	return nil
+}
+
+func (x *SpecifyPluginPkgAndApplySubConfigParam) GetApplyPluginSubConfig() *ApplyPluginSubConfigParam {
+	if x != nil {
+		return x.ApplyPluginSubConfig
+	}
+	return nil
+}
+
+// 将源插件包投射至承载主机，并将源插件信息用于目标插件子配置。
+type ProjectPluginPkgToHostsAndApplySubConfigParam struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	PluginPkgName       string                 `protobuf:"bytes,1,opt,name=plugin_pkg_name,json=pluginPkgName,proto3" json:"plugin_pkg_name"`
+	Version             string                 `protobuf:"bytes,2,opt,name=version,proto3" json:"version"`
+	CustomConfigContext *structpb.Struct       `protobuf:"bytes,3,opt,name=custom_config_context,json=customConfigContext,proto3" json:"custom_config_context"`
+	// 源插件进程实际运行的承载主机 ID 列表。
+	PlacementHostIds []int64 `protobuf:"varint,4,rep,packed,name=placement_host_ids,json=placementHostIds,proto3" json:"placement_host_ids"`
+	// 必需的目标子配置声明。
+	ApplyPluginSubConfig *ApplyPluginSubConfigParam `protobuf:"bytes,5,opt,name=apply_plugin_sub_config,json=applyPluginSubConfig,proto3" json:"apply_plugin_sub_config"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
+}
+
+func (x *ProjectPluginPkgToHostsAndApplySubConfigParam) Reset() {
+	*x = ProjectPluginPkgToHostsAndApplySubConfigParam{}
+	mi := &file_deploy_policy_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProjectPluginPkgToHostsAndApplySubConfigParam) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProjectPluginPkgToHostsAndApplySubConfigParam) ProtoMessage() {}
+
+func (x *ProjectPluginPkgToHostsAndApplySubConfigParam) ProtoReflect() protoreflect.Message {
+	mi := &file_deploy_policy_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProjectPluginPkgToHostsAndApplySubConfigParam.ProtoReflect.Descriptor instead.
+func (*ProjectPluginPkgToHostsAndApplySubConfigParam) Descriptor() ([]byte, []int) {
+	return file_deploy_policy_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *ProjectPluginPkgToHostsAndApplySubConfigParam) GetPluginPkgName() string {
+	if x != nil {
+		return x.PluginPkgName
+	}
+	return ""
+}
+
+func (x *ProjectPluginPkgToHostsAndApplySubConfigParam) GetVersion() string {
+	if x != nil {
+		return x.Version
+	}
+	return ""
+}
+
+func (x *ProjectPluginPkgToHostsAndApplySubConfigParam) GetCustomConfigContext() *structpb.Struct {
+	if x != nil {
+		return x.CustomConfigContext
+	}
+	return nil
+}
+
+func (x *ProjectPluginPkgToHostsAndApplySubConfigParam) GetPlacementHostIds() []int64 {
+	if x != nil {
+		return x.PlacementHostIds
+	}
+	return nil
+}
+
+func (x *ProjectPluginPkgToHostsAndApplySubConfigParam) GetApplyPluginSubConfig() *ApplyPluginSubConfigParam {
+	if x != nil {
+		return x.ApplyPluginSubConfig
+	}
+	return nil
+}
+
 // DeploySpec describes the spec of deploy policy.
 type DeploySpec struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -645,6 +921,10 @@ type DeploySpec struct {
 	// - For "specify_plugin": see SpecifyPluginParam
 	// - For "specify_plugin_pkg": see SpecifyPluginPkgParam
 	// - For "project_plugin_pkg_to_hosts": see ProjectPluginPkgToHostsParam
+	// - specify_plugin_pkg_and_apply_sub_config：参见
+	// SpecifyPluginPkgAndApplySubConfigParam。
+	// - project_plugin_pkg_to_hosts_and_apply_sub_config：参见
+	// ProjectPluginPkgToHostsAndApplySubConfigParam。
 	// - For "project_plugin_config_template_to_hosts": see
 	// ProjectPluginConfigTemplateToHostsParam
 	// - For "specify_plugin_sub_config": see SpecifyPluginSubConfigParam
@@ -657,7 +937,7 @@ type DeploySpec struct {
 
 func (x *DeploySpec) Reset() {
 	*x = DeploySpec{}
-	mi := &file_deploy_policy_proto_msgTypes[10]
+	mi := &file_deploy_policy_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -669,7 +949,7 @@ func (x *DeploySpec) String() string {
 func (*DeploySpec) ProtoMessage() {}
 
 func (x *DeploySpec) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[10]
+	mi := &file_deploy_policy_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -682,7 +962,7 @@ func (x *DeploySpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeploySpec.ProtoReflect.Descriptor instead.
 func (*DeploySpec) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{10}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *DeploySpec) GetType() string {
@@ -718,7 +998,7 @@ type DeployPolicy struct {
 
 func (x *DeployPolicy) Reset() {
 	*x = DeployPolicy{}
-	mi := &file_deploy_policy_proto_msgTypes[11]
+	mi := &file_deploy_policy_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -730,7 +1010,7 @@ func (x *DeployPolicy) String() string {
 func (*DeployPolicy) ProtoMessage() {}
 
 func (x *DeployPolicy) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[11]
+	mi := &file_deploy_policy_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -743,7 +1023,7 @@ func (x *DeployPolicy) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeployPolicy.ProtoReflect.Descriptor instead.
 func (*DeployPolicy) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{11}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *DeployPolicy) GetDeployPolicyId() int64 {
@@ -816,7 +1096,7 @@ type DeployPolicyExactConditions struct {
 
 func (x *DeployPolicyExactConditions) Reset() {
 	*x = DeployPolicyExactConditions{}
-	mi := &file_deploy_policy_proto_msgTypes[12]
+	mi := &file_deploy_policy_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -828,7 +1108,7 @@ func (x *DeployPolicyExactConditions) String() string {
 func (*DeployPolicyExactConditions) ProtoMessage() {}
 
 func (x *DeployPolicyExactConditions) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[12]
+	mi := &file_deploy_policy_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -841,7 +1121,7 @@ func (x *DeployPolicyExactConditions) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeployPolicyExactConditions.ProtoReflect.Descriptor instead.
 func (*DeployPolicyExactConditions) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{12}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *DeployPolicyExactConditions) GetDeployPolicyId() []int64 {
@@ -890,7 +1170,7 @@ type DeployPolicyFuzzyConditions struct {
 
 func (x *DeployPolicyFuzzyConditions) Reset() {
 	*x = DeployPolicyFuzzyConditions{}
-	mi := &file_deploy_policy_proto_msgTypes[13]
+	mi := &file_deploy_policy_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -902,7 +1182,7 @@ func (x *DeployPolicyFuzzyConditions) String() string {
 func (*DeployPolicyFuzzyConditions) ProtoMessage() {}
 
 func (x *DeployPolicyFuzzyConditions) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[13]
+	mi := &file_deploy_policy_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -915,7 +1195,7 @@ func (x *DeployPolicyFuzzyConditions) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeployPolicyFuzzyConditions.ProtoReflect.Descriptor instead.
 func (*DeployPolicyFuzzyConditions) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{13}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *DeployPolicyFuzzyConditions) GetDeployPolicyName() []string {
@@ -948,7 +1228,7 @@ type DeployPolicyListReq struct {
 
 func (x *DeployPolicyListReq) Reset() {
 	*x = DeployPolicyListReq{}
-	mi := &file_deploy_policy_proto_msgTypes[14]
+	mi := &file_deploy_policy_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -960,7 +1240,7 @@ func (x *DeployPolicyListReq) String() string {
 func (*DeployPolicyListReq) ProtoMessage() {}
 
 func (x *DeployPolicyListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[14]
+	mi := &file_deploy_policy_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -973,7 +1253,7 @@ func (x *DeployPolicyListReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeployPolicyListReq.ProtoReflect.Descriptor instead.
 func (*DeployPolicyListReq) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{14}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *DeployPolicyListReq) GetPage() *Page {
@@ -1040,7 +1320,7 @@ type DeployPolicyListResp struct {
 
 func (x *DeployPolicyListResp) Reset() {
 	*x = DeployPolicyListResp{}
-	mi := &file_deploy_policy_proto_msgTypes[15]
+	mi := &file_deploy_policy_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1052,7 +1332,7 @@ func (x *DeployPolicyListResp) String() string {
 func (*DeployPolicyListResp) ProtoMessage() {}
 
 func (x *DeployPolicyListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[15]
+	mi := &file_deploy_policy_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1065,7 +1345,7 @@ func (x *DeployPolicyListResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeployPolicyListResp.ProtoReflect.Descriptor instead.
 func (*DeployPolicyListResp) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{15}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *DeployPolicyListResp) GetCode() int32 {
@@ -1124,7 +1404,7 @@ type DeployPolicyCreateReq struct {
 
 func (x *DeployPolicyCreateReq) Reset() {
 	*x = DeployPolicyCreateReq{}
-	mi := &file_deploy_policy_proto_msgTypes[16]
+	mi := &file_deploy_policy_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1136,7 +1416,7 @@ func (x *DeployPolicyCreateReq) String() string {
 func (*DeployPolicyCreateReq) ProtoMessage() {}
 
 func (x *DeployPolicyCreateReq) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[16]
+	mi := &file_deploy_policy_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1149,7 +1429,7 @@ func (x *DeployPolicyCreateReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeployPolicyCreateReq.ProtoReflect.Descriptor instead.
 func (*DeployPolicyCreateReq) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{16}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *DeployPolicyCreateReq) GetName() string {
@@ -1203,7 +1483,7 @@ type DeployPolicyCreateResp struct {
 
 func (x *DeployPolicyCreateResp) Reset() {
 	*x = DeployPolicyCreateResp{}
-	mi := &file_deploy_policy_proto_msgTypes[17]
+	mi := &file_deploy_policy_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1215,7 +1495,7 @@ func (x *DeployPolicyCreateResp) String() string {
 func (*DeployPolicyCreateResp) ProtoMessage() {}
 
 func (x *DeployPolicyCreateResp) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[17]
+	mi := &file_deploy_policy_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1228,7 +1508,7 @@ func (x *DeployPolicyCreateResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeployPolicyCreateResp.ProtoReflect.Descriptor instead.
 func (*DeployPolicyCreateResp) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{17}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *DeployPolicyCreateResp) GetCode() int32 {
@@ -1288,7 +1568,7 @@ type DeployPolicyFields struct {
 
 func (x *DeployPolicyFields) Reset() {
 	*x = DeployPolicyFields{}
-	mi := &file_deploy_policy_proto_msgTypes[18]
+	mi := &file_deploy_policy_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1300,7 +1580,7 @@ func (x *DeployPolicyFields) String() string {
 func (*DeployPolicyFields) ProtoMessage() {}
 
 func (x *DeployPolicyFields) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[18]
+	mi := &file_deploy_policy_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1313,7 +1593,7 @@ func (x *DeployPolicyFields) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeployPolicyFields.ProtoReflect.Descriptor instead.
 func (*DeployPolicyFields) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{18}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *DeployPolicyFields) GetMeta() bool {
@@ -1362,7 +1642,7 @@ type DeployPolicyUpdateReq struct {
 
 func (x *DeployPolicyUpdateReq) Reset() {
 	*x = DeployPolicyUpdateReq{}
-	mi := &file_deploy_policy_proto_msgTypes[19]
+	mi := &file_deploy_policy_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1374,7 +1654,7 @@ func (x *DeployPolicyUpdateReq) String() string {
 func (*DeployPolicyUpdateReq) ProtoMessage() {}
 
 func (x *DeployPolicyUpdateReq) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[19]
+	mi := &file_deploy_policy_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1387,7 +1667,7 @@ func (x *DeployPolicyUpdateReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeployPolicyUpdateReq.ProtoReflect.Descriptor instead.
 func (*DeployPolicyUpdateReq) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{19}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *DeployPolicyUpdateReq) GetDeployPolicies() []*DeployPolicy {
@@ -1420,7 +1700,7 @@ type DeployPolicyUpdateResp struct {
 
 func (x *DeployPolicyUpdateResp) Reset() {
 	*x = DeployPolicyUpdateResp{}
-	mi := &file_deploy_policy_proto_msgTypes[20]
+	mi := &file_deploy_policy_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1432,7 +1712,7 @@ func (x *DeployPolicyUpdateResp) String() string {
 func (*DeployPolicyUpdateResp) ProtoMessage() {}
 
 func (x *DeployPolicyUpdateResp) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[20]
+	mi := &file_deploy_policy_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1445,7 +1725,7 @@ func (x *DeployPolicyUpdateResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeployPolicyUpdateResp.ProtoReflect.Descriptor instead.
 func (*DeployPolicyUpdateResp) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{20}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *DeployPolicyUpdateResp) GetCode() int32 {
@@ -1501,7 +1781,7 @@ type DeployPolicyExecuteReq struct {
 
 func (x *DeployPolicyExecuteReq) Reset() {
 	*x = DeployPolicyExecuteReq{}
-	mi := &file_deploy_policy_proto_msgTypes[21]
+	mi := &file_deploy_policy_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1513,7 +1793,7 @@ func (x *DeployPolicyExecuteReq) String() string {
 func (*DeployPolicyExecuteReq) ProtoMessage() {}
 
 func (x *DeployPolicyExecuteReq) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[21]
+	mi := &file_deploy_policy_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1526,7 +1806,7 @@ func (x *DeployPolicyExecuteReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeployPolicyExecuteReq.ProtoReflect.Descriptor instead.
 func (*DeployPolicyExecuteReq) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{21}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *DeployPolicyExecuteReq) GetDeployPolicyId() int64 {
@@ -1552,7 +1832,7 @@ type DeployPolicyExecuteResp struct {
 
 func (x *DeployPolicyExecuteResp) Reset() {
 	*x = DeployPolicyExecuteResp{}
-	mi := &file_deploy_policy_proto_msgTypes[22]
+	mi := &file_deploy_policy_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1564,7 +1844,7 @@ func (x *DeployPolicyExecuteResp) String() string {
 func (*DeployPolicyExecuteResp) ProtoMessage() {}
 
 func (x *DeployPolicyExecuteResp) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[22]
+	mi := &file_deploy_policy_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1577,7 +1857,7 @@ func (x *DeployPolicyExecuteResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeployPolicyExecuteResp.ProtoReflect.Descriptor instead.
 func (*DeployPolicyExecuteResp) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{22}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *DeployPolicyExecuteResp) GetCode() int32 {
@@ -1633,7 +1913,7 @@ type DeployPolicyPreviewReq struct {
 
 func (x *DeployPolicyPreviewReq) Reset() {
 	*x = DeployPolicyPreviewReq{}
-	mi := &file_deploy_policy_proto_msgTypes[23]
+	mi := &file_deploy_policy_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1645,7 +1925,7 @@ func (x *DeployPolicyPreviewReq) String() string {
 func (*DeployPolicyPreviewReq) ProtoMessage() {}
 
 func (x *DeployPolicyPreviewReq) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[23]
+	mi := &file_deploy_policy_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1658,7 +1938,7 @@ func (x *DeployPolicyPreviewReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeployPolicyPreviewReq.ProtoReflect.Descriptor instead.
 func (*DeployPolicyPreviewReq) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{23}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *DeployPolicyPreviewReq) GetDeployPolicyId() int64 {
@@ -1681,7 +1961,7 @@ type DeployPolicyPreviewTarget struct {
 
 func (x *DeployPolicyPreviewTarget) Reset() {
 	*x = DeployPolicyPreviewTarget{}
-	mi := &file_deploy_policy_proto_msgTypes[24]
+	mi := &file_deploy_policy_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1693,7 +1973,7 @@ func (x *DeployPolicyPreviewTarget) String() string {
 func (*DeployPolicyPreviewTarget) ProtoMessage() {}
 
 func (x *DeployPolicyPreviewTarget) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[24]
+	mi := &file_deploy_policy_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1706,7 +1986,7 @@ func (x *DeployPolicyPreviewTarget) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeployPolicyPreviewTarget.ProtoReflect.Descriptor instead.
 func (*DeployPolicyPreviewTarget) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{24}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *DeployPolicyPreviewTarget) GetHost() *DeployPolicyPreviewTarget_Host {
@@ -1736,7 +2016,7 @@ type DeployPolicyTargetPreview struct {
 
 func (x *DeployPolicyTargetPreview) Reset() {
 	*x = DeployPolicyTargetPreview{}
-	mi := &file_deploy_policy_proto_msgTypes[25]
+	mi := &file_deploy_policy_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1748,7 +2028,7 @@ func (x *DeployPolicyTargetPreview) String() string {
 func (*DeployPolicyTargetPreview) ProtoMessage() {}
 
 func (x *DeployPolicyTargetPreview) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[25]
+	mi := &file_deploy_policy_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1761,7 +2041,7 @@ func (x *DeployPolicyTargetPreview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeployPolicyTargetPreview.ProtoReflect.Descriptor instead.
 func (*DeployPolicyTargetPreview) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{25}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *DeployPolicyTargetPreview) GetTarget() *DeployPolicyPreviewTarget {
@@ -1789,7 +2069,7 @@ type DeployPolicySpecPreview struct {
 
 func (x *DeployPolicySpecPreview) Reset() {
 	*x = DeployPolicySpecPreview{}
-	mi := &file_deploy_policy_proto_msgTypes[26]
+	mi := &file_deploy_policy_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1801,7 +2081,7 @@ func (x *DeployPolicySpecPreview) String() string {
 func (*DeployPolicySpecPreview) ProtoMessage() {}
 
 func (x *DeployPolicySpecPreview) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[26]
+	mi := &file_deploy_policy_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1814,7 +2094,7 @@ func (x *DeployPolicySpecPreview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeployPolicySpecPreview.ProtoReflect.Descriptor instead.
 func (*DeployPolicySpecPreview) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{26}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *DeployPolicySpecPreview) GetSpec() *DeploySpec {
@@ -1846,7 +2126,7 @@ type DeployPolicyPreviewResp struct {
 
 func (x *DeployPolicyPreviewResp) Reset() {
 	*x = DeployPolicyPreviewResp{}
-	mi := &file_deploy_policy_proto_msgTypes[27]
+	mi := &file_deploy_policy_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1858,7 +2138,7 @@ func (x *DeployPolicyPreviewResp) String() string {
 func (*DeployPolicyPreviewResp) ProtoMessage() {}
 
 func (x *DeployPolicyPreviewResp) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[27]
+	mi := &file_deploy_policy_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1871,7 +2151,7 @@ func (x *DeployPolicyPreviewResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeployPolicyPreviewResp.ProtoReflect.Descriptor instead.
 func (*DeployPolicyPreviewResp) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{27}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *DeployPolicyPreviewResp) GetCode() int32 {
@@ -1928,7 +2208,7 @@ type DeployPolicyChildWorkflow struct {
 
 func (x *DeployPolicyChildWorkflow) Reset() {
 	*x = DeployPolicyChildWorkflow{}
-	mi := &file_deploy_policy_proto_msgTypes[28]
+	mi := &file_deploy_policy_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1940,7 +2220,7 @@ func (x *DeployPolicyChildWorkflow) String() string {
 func (*DeployPolicyChildWorkflow) ProtoMessage() {}
 
 func (x *DeployPolicyChildWorkflow) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[28]
+	mi := &file_deploy_policy_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1953,7 +2233,7 @@ func (x *DeployPolicyChildWorkflow) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeployPolicyChildWorkflow.ProtoReflect.Descriptor instead.
 func (*DeployPolicyChildWorkflow) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{28}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *DeployPolicyChildWorkflow) GetType() string {
@@ -1989,7 +2269,7 @@ type DeployPolicyWorkflowInfo struct {
 
 func (x *DeployPolicyWorkflowInfo) Reset() {
 	*x = DeployPolicyWorkflowInfo{}
-	mi := &file_deploy_policy_proto_msgTypes[29]
+	mi := &file_deploy_policy_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2001,7 +2281,7 @@ func (x *DeployPolicyWorkflowInfo) String() string {
 func (*DeployPolicyWorkflowInfo) ProtoMessage() {}
 
 func (x *DeployPolicyWorkflowInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[29]
+	mi := &file_deploy_policy_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2014,7 +2294,7 @@ func (x *DeployPolicyWorkflowInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeployPolicyWorkflowInfo.ProtoReflect.Descriptor instead.
 func (*DeployPolicyWorkflowInfo) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{29}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *DeployPolicyWorkflowInfo) GetWorkflowId() string {
@@ -2086,7 +2366,7 @@ type DeployPolicyWorkflowExactConditions struct {
 
 func (x *DeployPolicyWorkflowExactConditions) Reset() {
 	*x = DeployPolicyWorkflowExactConditions{}
-	mi := &file_deploy_policy_proto_msgTypes[30]
+	mi := &file_deploy_policy_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2098,7 +2378,7 @@ func (x *DeployPolicyWorkflowExactConditions) String() string {
 func (*DeployPolicyWorkflowExactConditions) ProtoMessage() {}
 
 func (x *DeployPolicyWorkflowExactConditions) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[30]
+	mi := &file_deploy_policy_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2111,7 +2391,7 @@ func (x *DeployPolicyWorkflowExactConditions) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use DeployPolicyWorkflowExactConditions.ProtoReflect.Descriptor instead.
 func (*DeployPolicyWorkflowExactConditions) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{30}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *DeployPolicyWorkflowExactConditions) GetWorkflowId() []string {
@@ -2155,7 +2435,7 @@ type DeployPolicyWorkflowListReq struct {
 
 func (x *DeployPolicyWorkflowListReq) Reset() {
 	*x = DeployPolicyWorkflowListReq{}
-	mi := &file_deploy_policy_proto_msgTypes[31]
+	mi := &file_deploy_policy_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2167,7 +2447,7 @@ func (x *DeployPolicyWorkflowListReq) String() string {
 func (*DeployPolicyWorkflowListReq) ProtoMessage() {}
 
 func (x *DeployPolicyWorkflowListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[31]
+	mi := &file_deploy_policy_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2180,7 +2460,7 @@ func (x *DeployPolicyWorkflowListReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeployPolicyWorkflowListReq.ProtoReflect.Descriptor instead.
 func (*DeployPolicyWorkflowListReq) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{31}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *DeployPolicyWorkflowListReq) GetPage() *Page {
@@ -2226,7 +2506,7 @@ type DeployPolicyWorkflowListResp struct {
 
 func (x *DeployPolicyWorkflowListResp) Reset() {
 	*x = DeployPolicyWorkflowListResp{}
-	mi := &file_deploy_policy_proto_msgTypes[32]
+	mi := &file_deploy_policy_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2238,7 +2518,7 @@ func (x *DeployPolicyWorkflowListResp) String() string {
 func (*DeployPolicyWorkflowListResp) ProtoMessage() {}
 
 func (x *DeployPolicyWorkflowListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[32]
+	mi := &file_deploy_policy_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2251,7 +2531,7 @@ func (x *DeployPolicyWorkflowListResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeployPolicyWorkflowListResp.ProtoReflect.Descriptor instead.
 func (*DeployPolicyWorkflowListResp) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{32}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *DeployPolicyWorkflowListResp) GetCode() int32 {
@@ -2316,7 +2596,7 @@ type DeployPolicyDistinctReq struct {
 
 func (x *DeployPolicyDistinctReq) Reset() {
 	*x = DeployPolicyDistinctReq{}
-	mi := &file_deploy_policy_proto_msgTypes[33]
+	mi := &file_deploy_policy_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2328,7 +2608,7 @@ func (x *DeployPolicyDistinctReq) String() string {
 func (*DeployPolicyDistinctReq) ProtoMessage() {}
 
 func (x *DeployPolicyDistinctReq) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[33]
+	mi := &file_deploy_policy_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2341,7 +2621,7 @@ func (x *DeployPolicyDistinctReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeployPolicyDistinctReq.ProtoReflect.Descriptor instead.
 func (*DeployPolicyDistinctReq) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{33}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *DeployPolicyDistinctReq) GetDistinctField() *DeployPolicyDistinctReq_DistinctField {
@@ -2401,7 +2681,7 @@ type DeployPolicyDistinctResp struct {
 
 func (x *DeployPolicyDistinctResp) Reset() {
 	*x = DeployPolicyDistinctResp{}
-	mi := &file_deploy_policy_proto_msgTypes[34]
+	mi := &file_deploy_policy_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2413,7 +2693,7 @@ func (x *DeployPolicyDistinctResp) String() string {
 func (*DeployPolicyDistinctResp) ProtoMessage() {}
 
 func (x *DeployPolicyDistinctResp) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[34]
+	mi := &file_deploy_policy_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2426,7 +2706,7 @@ func (x *DeployPolicyDistinctResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeployPolicyDistinctResp.ProtoReflect.Descriptor instead.
 func (*DeployPolicyDistinctResp) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{34}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *DeployPolicyDistinctResp) GetCode() int32 {
@@ -2487,7 +2767,7 @@ type OpenDeployPolicyListReq struct {
 
 func (x *OpenDeployPolicyListReq) Reset() {
 	*x = OpenDeployPolicyListReq{}
-	mi := &file_deploy_policy_proto_msgTypes[35]
+	mi := &file_deploy_policy_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2499,7 +2779,7 @@ func (x *OpenDeployPolicyListReq) String() string {
 func (*OpenDeployPolicyListReq) ProtoMessage() {}
 
 func (x *OpenDeployPolicyListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[35]
+	mi := &file_deploy_policy_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2512,7 +2792,7 @@ func (x *OpenDeployPolicyListReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OpenDeployPolicyListReq.ProtoReflect.Descriptor instead.
 func (*OpenDeployPolicyListReq) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{35}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *OpenDeployPolicyListReq) GetPage() *Page {
@@ -2579,7 +2859,7 @@ type OpenDeployPolicyListResp struct {
 
 func (x *OpenDeployPolicyListResp) Reset() {
 	*x = OpenDeployPolicyListResp{}
-	mi := &file_deploy_policy_proto_msgTypes[36]
+	mi := &file_deploy_policy_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2591,7 +2871,7 @@ func (x *OpenDeployPolicyListResp) String() string {
 func (*OpenDeployPolicyListResp) ProtoMessage() {}
 
 func (x *OpenDeployPolicyListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[36]
+	mi := &file_deploy_policy_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2604,7 +2884,7 @@ func (x *OpenDeployPolicyListResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OpenDeployPolicyListResp.ProtoReflect.Descriptor instead.
 func (*OpenDeployPolicyListResp) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{36}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *OpenDeployPolicyListResp) GetCode() int32 {
@@ -2659,7 +2939,7 @@ type OpenDeployPolicyPreviewReq struct {
 
 func (x *OpenDeployPolicyPreviewReq) Reset() {
 	*x = OpenDeployPolicyPreviewReq{}
-	mi := &file_deploy_policy_proto_msgTypes[37]
+	mi := &file_deploy_policy_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2671,7 +2951,7 @@ func (x *OpenDeployPolicyPreviewReq) String() string {
 func (*OpenDeployPolicyPreviewReq) ProtoMessage() {}
 
 func (x *OpenDeployPolicyPreviewReq) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[37]
+	mi := &file_deploy_policy_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2684,7 +2964,7 @@ func (x *OpenDeployPolicyPreviewReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OpenDeployPolicyPreviewReq.ProtoReflect.Descriptor instead.
 func (*OpenDeployPolicyPreviewReq) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{37}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *OpenDeployPolicyPreviewReq) GetDeployPolicyId() int64 {
@@ -2709,7 +2989,7 @@ type OpenDeployPolicyPreviewResp struct {
 
 func (x *OpenDeployPolicyPreviewResp) Reset() {
 	*x = OpenDeployPolicyPreviewResp{}
-	mi := &file_deploy_policy_proto_msgTypes[38]
+	mi := &file_deploy_policy_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2721,7 +3001,7 @@ func (x *OpenDeployPolicyPreviewResp) String() string {
 func (*OpenDeployPolicyPreviewResp) ProtoMessage() {}
 
 func (x *OpenDeployPolicyPreviewResp) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[38]
+	mi := &file_deploy_policy_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2734,7 +3014,7 @@ func (x *OpenDeployPolicyPreviewResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OpenDeployPolicyPreviewResp.ProtoReflect.Descriptor instead.
 func (*OpenDeployPolicyPreviewResp) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{38}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *OpenDeployPolicyPreviewResp) GetCode() int32 {
@@ -2792,7 +3072,7 @@ type OpenDeployPolicyWorkflowListReq struct {
 
 func (x *OpenDeployPolicyWorkflowListReq) Reset() {
 	*x = OpenDeployPolicyWorkflowListReq{}
-	mi := &file_deploy_policy_proto_msgTypes[39]
+	mi := &file_deploy_policy_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2804,7 +3084,7 @@ func (x *OpenDeployPolicyWorkflowListReq) String() string {
 func (*OpenDeployPolicyWorkflowListReq) ProtoMessage() {}
 
 func (x *OpenDeployPolicyWorkflowListReq) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[39]
+	mi := &file_deploy_policy_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2817,7 +3097,7 @@ func (x *OpenDeployPolicyWorkflowListReq) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OpenDeployPolicyWorkflowListReq.ProtoReflect.Descriptor instead.
 func (*OpenDeployPolicyWorkflowListReq) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{39}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *OpenDeployPolicyWorkflowListReq) GetPage() *Page {
@@ -2863,7 +3143,7 @@ type OpenDeployPolicyWorkflowListResp struct {
 
 func (x *OpenDeployPolicyWorkflowListResp) Reset() {
 	*x = OpenDeployPolicyWorkflowListResp{}
-	mi := &file_deploy_policy_proto_msgTypes[40]
+	mi := &file_deploy_policy_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2875,7 +3155,7 @@ func (x *OpenDeployPolicyWorkflowListResp) String() string {
 func (*OpenDeployPolicyWorkflowListResp) ProtoMessage() {}
 
 func (x *OpenDeployPolicyWorkflowListResp) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[40]
+	mi := &file_deploy_policy_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2888,7 +3168,7 @@ func (x *OpenDeployPolicyWorkflowListResp) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OpenDeployPolicyWorkflowListResp.ProtoReflect.Descriptor instead.
 func (*OpenDeployPolicyWorkflowListResp) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{40}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *OpenDeployPolicyWorkflowListResp) GetCode() int32 {
@@ -2943,7 +3223,7 @@ type DeployPolicyListResp_Data struct {
 
 func (x *DeployPolicyListResp_Data) Reset() {
 	*x = DeployPolicyListResp_Data{}
-	mi := &file_deploy_policy_proto_msgTypes[41]
+	mi := &file_deploy_policy_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2955,7 +3235,7 @@ func (x *DeployPolicyListResp_Data) String() string {
 func (*DeployPolicyListResp_Data) ProtoMessage() {}
 
 func (x *DeployPolicyListResp_Data) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[41]
+	mi := &file_deploy_policy_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2968,7 +3248,7 @@ func (x *DeployPolicyListResp_Data) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeployPolicyListResp_Data.ProtoReflect.Descriptor instead.
 func (*DeployPolicyListResp_Data) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{15, 0}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{19, 0}
 }
 
 func (x *DeployPolicyListResp_Data) GetTotal() int64 {
@@ -2994,7 +3274,7 @@ type DeployPolicyCreateResp_Data struct {
 
 func (x *DeployPolicyCreateResp_Data) Reset() {
 	*x = DeployPolicyCreateResp_Data{}
-	mi := &file_deploy_policy_proto_msgTypes[42]
+	mi := &file_deploy_policy_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3006,7 +3286,7 @@ func (x *DeployPolicyCreateResp_Data) String() string {
 func (*DeployPolicyCreateResp_Data) ProtoMessage() {}
 
 func (x *DeployPolicyCreateResp_Data) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[42]
+	mi := &file_deploy_policy_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3019,7 +3299,7 @@ func (x *DeployPolicyCreateResp_Data) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeployPolicyCreateResp_Data.ProtoReflect.Descriptor instead.
 func (*DeployPolicyCreateResp_Data) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{17, 0}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{21, 0}
 }
 
 func (x *DeployPolicyCreateResp_Data) GetDeployPolicyId() int64 {
@@ -3038,7 +3318,7 @@ type DeployPolicyUpdateResp_Data struct {
 
 func (x *DeployPolicyUpdateResp_Data) Reset() {
 	*x = DeployPolicyUpdateResp_Data{}
-	mi := &file_deploy_policy_proto_msgTypes[43]
+	mi := &file_deploy_policy_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3050,7 +3330,7 @@ func (x *DeployPolicyUpdateResp_Data) String() string {
 func (*DeployPolicyUpdateResp_Data) ProtoMessage() {}
 
 func (x *DeployPolicyUpdateResp_Data) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[43]
+	mi := &file_deploy_policy_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3063,7 +3343,7 @@ func (x *DeployPolicyUpdateResp_Data) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeployPolicyUpdateResp_Data.ProtoReflect.Descriptor instead.
 func (*DeployPolicyUpdateResp_Data) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{20, 0}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{24, 0}
 }
 
 func (x *DeployPolicyUpdateResp_Data) GetDeployPolicyId() int64 {
@@ -3083,7 +3363,7 @@ type DeployPolicyExecuteResp_Data struct {
 
 func (x *DeployPolicyExecuteResp_Data) Reset() {
 	*x = DeployPolicyExecuteResp_Data{}
-	mi := &file_deploy_policy_proto_msgTypes[44]
+	mi := &file_deploy_policy_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3095,7 +3375,7 @@ func (x *DeployPolicyExecuteResp_Data) String() string {
 func (*DeployPolicyExecuteResp_Data) ProtoMessage() {}
 
 func (x *DeployPolicyExecuteResp_Data) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[44]
+	mi := &file_deploy_policy_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3108,7 +3388,7 @@ func (x *DeployPolicyExecuteResp_Data) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeployPolicyExecuteResp_Data.ProtoReflect.Descriptor instead.
 func (*DeployPolicyExecuteResp_Data) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{22, 0}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{26, 0}
 }
 
 func (x *DeployPolicyExecuteResp_Data) GetWorkflowId() string {
@@ -3127,7 +3407,7 @@ type DeployPolicyPreviewTarget_Host struct {
 
 func (x *DeployPolicyPreviewTarget_Host) Reset() {
 	*x = DeployPolicyPreviewTarget_Host{}
-	mi := &file_deploy_policy_proto_msgTypes[45]
+	mi := &file_deploy_policy_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3139,7 +3419,7 @@ func (x *DeployPolicyPreviewTarget_Host) String() string {
 func (*DeployPolicyPreviewTarget_Host) ProtoMessage() {}
 
 func (x *DeployPolicyPreviewTarget_Host) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[45]
+	mi := &file_deploy_policy_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3152,7 +3432,7 @@ func (x *DeployPolicyPreviewTarget_Host) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeployPolicyPreviewTarget_Host.ProtoReflect.Descriptor instead.
 func (*DeployPolicyPreviewTarget_Host) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{24, 0}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{28, 0}
 }
 
 func (x *DeployPolicyPreviewTarget_Host) GetBkHostId() int64 {
@@ -3172,7 +3452,7 @@ type DeployPolicyPreviewTarget_ServiceInstance struct {
 
 func (x *DeployPolicyPreviewTarget_ServiceInstance) Reset() {
 	*x = DeployPolicyPreviewTarget_ServiceInstance{}
-	mi := &file_deploy_policy_proto_msgTypes[46]
+	mi := &file_deploy_policy_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3184,7 +3464,7 @@ func (x *DeployPolicyPreviewTarget_ServiceInstance) String() string {
 func (*DeployPolicyPreviewTarget_ServiceInstance) ProtoMessage() {}
 
 func (x *DeployPolicyPreviewTarget_ServiceInstance) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[46]
+	mi := &file_deploy_policy_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3197,7 +3477,7 @@ func (x *DeployPolicyPreviewTarget_ServiceInstance) ProtoReflect() protoreflect.
 
 // Deprecated: Use DeployPolicyPreviewTarget_ServiceInstance.ProtoReflect.Descriptor instead.
 func (*DeployPolicyPreviewTarget_ServiceInstance) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{24, 1}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{28, 1}
 }
 
 func (x *DeployPolicyPreviewTarget_ServiceInstance) GetId() int64 {
@@ -3224,7 +3504,7 @@ type DeployPolicyPreviewResp_Data struct {
 
 func (x *DeployPolicyPreviewResp_Data) Reset() {
 	*x = DeployPolicyPreviewResp_Data{}
-	mi := &file_deploy_policy_proto_msgTypes[47]
+	mi := &file_deploy_policy_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3236,7 +3516,7 @@ func (x *DeployPolicyPreviewResp_Data) String() string {
 func (*DeployPolicyPreviewResp_Data) ProtoMessage() {}
 
 func (x *DeployPolicyPreviewResp_Data) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[47]
+	mi := &file_deploy_policy_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3249,7 +3529,7 @@ func (x *DeployPolicyPreviewResp_Data) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeployPolicyPreviewResp_Data.ProtoReflect.Descriptor instead.
 func (*DeployPolicyPreviewResp_Data) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{27, 0}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{31, 0}
 }
 
 func (x *DeployPolicyPreviewResp_Data) GetItems() []*DeployPolicySpecPreview {
@@ -3269,7 +3549,7 @@ type DeployPolicyWorkflowListResp_Data struct {
 
 func (x *DeployPolicyWorkflowListResp_Data) Reset() {
 	*x = DeployPolicyWorkflowListResp_Data{}
-	mi := &file_deploy_policy_proto_msgTypes[48]
+	mi := &file_deploy_policy_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3281,7 +3561,7 @@ func (x *DeployPolicyWorkflowListResp_Data) String() string {
 func (*DeployPolicyWorkflowListResp_Data) ProtoMessage() {}
 
 func (x *DeployPolicyWorkflowListResp_Data) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[48]
+	mi := &file_deploy_policy_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3294,7 +3574,7 @@ func (x *DeployPolicyWorkflowListResp_Data) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use DeployPolicyWorkflowListResp_Data.ProtoReflect.Descriptor instead.
 func (*DeployPolicyWorkflowListResp_Data) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{32, 0}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{36, 0}
 }
 
 func (x *DeployPolicyWorkflowListResp_Data) GetTotal() int64 {
@@ -3326,7 +3606,7 @@ type DeployPolicyDistinctReq_DistinctField struct {
 
 func (x *DeployPolicyDistinctReq_DistinctField) Reset() {
 	*x = DeployPolicyDistinctReq_DistinctField{}
-	mi := &file_deploy_policy_proto_msgTypes[49]
+	mi := &file_deploy_policy_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3338,7 +3618,7 @@ func (x *DeployPolicyDistinctReq_DistinctField) String() string {
 func (*DeployPolicyDistinctReq_DistinctField) ProtoMessage() {}
 
 func (x *DeployPolicyDistinctReq_DistinctField) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[49]
+	mi := &file_deploy_policy_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3351,7 +3631,7 @@ func (x *DeployPolicyDistinctReq_DistinctField) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use DeployPolicyDistinctReq_DistinctField.ProtoReflect.Descriptor instead.
 func (*DeployPolicyDistinctReq_DistinctField) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{33, 0}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{37, 0}
 }
 
 func (x *DeployPolicyDistinctReq_DistinctField) GetDsuId() bool {
@@ -3389,7 +3669,7 @@ type DeployPolicyDistinctResp_Data struct {
 
 func (x *DeployPolicyDistinctResp_Data) Reset() {
 	*x = DeployPolicyDistinctResp_Data{}
-	mi := &file_deploy_policy_proto_msgTypes[50]
+	mi := &file_deploy_policy_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3401,7 +3681,7 @@ func (x *DeployPolicyDistinctResp_Data) String() string {
 func (*DeployPolicyDistinctResp_Data) ProtoMessage() {}
 
 func (x *DeployPolicyDistinctResp_Data) ProtoReflect() protoreflect.Message {
-	mi := &file_deploy_policy_proto_msgTypes[50]
+	mi := &file_deploy_policy_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3414,7 +3694,7 @@ func (x *DeployPolicyDistinctResp_Data) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeployPolicyDistinctResp_Data.ProtoReflect.Descriptor instead.
 func (*DeployPolicyDistinctResp_Data) Descriptor() ([]byte, []int) {
-	return file_deploy_policy_proto_rawDescGZIP(), []int{34, 0}
+	return file_deploy_policy_proto_rawDescGZIP(), []int{38, 0}
 }
 
 func (x *DeployPolicyDistinctResp_Data) GetDsuId() []int64 {
@@ -3543,7 +3823,68 @@ var file_deploy_policy_proto_rawDesc = string([]byte{
 	0x6e, 0x74, 0x65, 0x78, 0x74, 0x18, 0x03, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x17, 0x2e, 0x67, 0x6f,
 	0x6f, 0x67, 0x6c, 0x65, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x75, 0x66, 0x2e, 0x53, 0x74,
 	0x72, 0x75, 0x63, 0x74, 0x52, 0x13, 0x63, 0x75, 0x73, 0x74, 0x6f, 0x6d, 0x43, 0x6f, 0x6e, 0x66,
-	0x69, 0x67, 0x43, 0x6f, 0x6e, 0x74, 0x65, 0x78, 0x74, 0x22, 0x4f, 0x0a, 0x0a, 0x44, 0x65, 0x70,
+	0x69, 0x67, 0x43, 0x6f, 0x6e, 0x74, 0x65, 0x78, 0x74, 0x22, 0x4e, 0x0a, 0x16, 0x50, 0x6c, 0x75,
+	0x67, 0x69, 0x6e, 0x49, 0x6e, 0x66, 0x6f, 0x46, 0x69, 0x65, 0x6c, 0x64, 0x4d, 0x61, 0x70, 0x70,
+	0x69, 0x6e, 0x67, 0x12, 0x17, 0x0a, 0x07, 0x62, 0x69, 0x6e, 0x64, 0x5f, 0x69, 0x70, 0x18, 0x01,
+	0x20, 0x01, 0x28, 0x09, 0x52, 0x06, 0x62, 0x69, 0x6e, 0x64, 0x49, 0x70, 0x12, 0x1b, 0x0a, 0x09,
+	0x62, 0x69, 0x6e, 0x64, 0x5f, 0x70, 0x6f, 0x72, 0x74, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52,
+	0x08, 0x62, 0x69, 0x6e, 0x64, 0x50, 0x6f, 0x72, 0x74, 0x22, 0xa8, 0x02, 0x0a, 0x19, 0x41, 0x70,
+	0x70, 0x6c, 0x79, 0x50, 0x6c, 0x75, 0x67, 0x69, 0x6e, 0x53, 0x75, 0x62, 0x43, 0x6f, 0x6e, 0x66,
+	0x69, 0x67, 0x50, 0x61, 0x72, 0x61, 0x6d, 0x12, 0x1f, 0x0a, 0x0b, 0x70, 0x6c, 0x75, 0x67, 0x69,
+	0x6e, 0x5f, 0x6e, 0x61, 0x6d, 0x65, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x0a, 0x70, 0x6c,
+	0x75, 0x67, 0x69, 0x6e, 0x4e, 0x61, 0x6d, 0x65, 0x12, 0x46, 0x0a, 0x13, 0x63, 0x6f, 0x6e, 0x66,
+	0x69, 0x67, 0x5f, 0x66, 0x69, 0x6c, 0x65, 0x73, 0x5f, 0x64, 0x65, 0x74, 0x61, 0x69, 0x6c, 0x18,
+	0x02, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x16, 0x2e, 0x76, 0x33, 0x2e, 0x50, 0x6c, 0x75, 0x67, 0x69,
+	0x6e, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x44, 0x65, 0x74, 0x61, 0x69, 0x6c, 0x52, 0x11, 0x63,
+	0x6f, 0x6e, 0x66, 0x69, 0x67, 0x46, 0x69, 0x6c, 0x65, 0x73, 0x44, 0x65, 0x74, 0x61, 0x69, 0x6c,
+	0x12, 0x4b, 0x0a, 0x15, 0x63, 0x75, 0x73, 0x74, 0x6f, 0x6d, 0x5f, 0x63, 0x6f, 0x6e, 0x66, 0x69,
+	0x67, 0x5f, 0x63, 0x6f, 0x6e, 0x74, 0x65, 0x78, 0x74, 0x18, 0x03, 0x20, 0x01, 0x28, 0x0b, 0x32,
+	0x17, 0x2e, 0x67, 0x6f, 0x6f, 0x67, 0x6c, 0x65, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x75,
+	0x66, 0x2e, 0x53, 0x74, 0x72, 0x75, 0x63, 0x74, 0x52, 0x13, 0x63, 0x75, 0x73, 0x74, 0x6f, 0x6d,
+	0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x43, 0x6f, 0x6e, 0x74, 0x65, 0x78, 0x74, 0x12, 0x55, 0x0a,
+	0x19, 0x70, 0x6c, 0x75, 0x67, 0x69, 0x6e, 0x5f, 0x69, 0x6e, 0x66, 0x6f, 0x5f, 0x66, 0x69, 0x65,
+	0x6c, 0x64, 0x5f, 0x6d, 0x61, 0x70, 0x70, 0x69, 0x6e, 0x67, 0x18, 0x04, 0x20, 0x01, 0x28, 0x0b,
+	0x32, 0x1a, 0x2e, 0x76, 0x33, 0x2e, 0x50, 0x6c, 0x75, 0x67, 0x69, 0x6e, 0x49, 0x6e, 0x66, 0x6f,
+	0x46, 0x69, 0x65, 0x6c, 0x64, 0x4d, 0x61, 0x70, 0x70, 0x69, 0x6e, 0x67, 0x52, 0x16, 0x70, 0x6c,
+	0x75, 0x67, 0x69, 0x6e, 0x49, 0x6e, 0x66, 0x6f, 0x46, 0x69, 0x65, 0x6c, 0x64, 0x4d, 0x61, 0x70,
+	0x70, 0x69, 0x6e, 0x67, 0x22, 0x8d, 0x02, 0x0a, 0x26, 0x53, 0x70, 0x65, 0x63, 0x69, 0x66, 0x79,
+	0x50, 0x6c, 0x75, 0x67, 0x69, 0x6e, 0x50, 0x6b, 0x67, 0x41, 0x6e, 0x64, 0x41, 0x70, 0x70, 0x6c,
+	0x79, 0x53, 0x75, 0x62, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x50, 0x61, 0x72, 0x61, 0x6d, 0x12,
+	0x26, 0x0a, 0x0f, 0x70, 0x6c, 0x75, 0x67, 0x69, 0x6e, 0x5f, 0x70, 0x6b, 0x67, 0x5f, 0x6e, 0x61,
+	0x6d, 0x65, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x0d, 0x70, 0x6c, 0x75, 0x67, 0x69, 0x6e,
+	0x50, 0x6b, 0x67, 0x4e, 0x61, 0x6d, 0x65, 0x12, 0x18, 0x0a, 0x07, 0x76, 0x65, 0x72, 0x73, 0x69,
+	0x6f, 0x6e, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x07, 0x76, 0x65, 0x72, 0x73, 0x69, 0x6f,
+	0x6e, 0x12, 0x4b, 0x0a, 0x15, 0x63, 0x75, 0x73, 0x74, 0x6f, 0x6d, 0x5f, 0x63, 0x6f, 0x6e, 0x66,
+	0x69, 0x67, 0x5f, 0x63, 0x6f, 0x6e, 0x74, 0x65, 0x78, 0x74, 0x18, 0x03, 0x20, 0x01, 0x28, 0x0b,
+	0x32, 0x17, 0x2e, 0x67, 0x6f, 0x6f, 0x67, 0x6c, 0x65, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62,
+	0x75, 0x66, 0x2e, 0x53, 0x74, 0x72, 0x75, 0x63, 0x74, 0x52, 0x13, 0x63, 0x75, 0x73, 0x74, 0x6f,
+	0x6d, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x43, 0x6f, 0x6e, 0x74, 0x65, 0x78, 0x74, 0x12, 0x54,
+	0x0a, 0x17, 0x61, 0x70, 0x70, 0x6c, 0x79, 0x5f, 0x70, 0x6c, 0x75, 0x67, 0x69, 0x6e, 0x5f, 0x73,
+	0x75, 0x62, 0x5f, 0x63, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x18, 0x04, 0x20, 0x01, 0x28, 0x0b, 0x32,
+	0x1d, 0x2e, 0x76, 0x33, 0x2e, 0x41, 0x70, 0x70, 0x6c, 0x79, 0x50, 0x6c, 0x75, 0x67, 0x69, 0x6e,
+	0x53, 0x75, 0x62, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x50, 0x61, 0x72, 0x61, 0x6d, 0x52, 0x14,
+	0x61, 0x70, 0x70, 0x6c, 0x79, 0x50, 0x6c, 0x75, 0x67, 0x69, 0x6e, 0x53, 0x75, 0x62, 0x43, 0x6f,
+	0x6e, 0x66, 0x69, 0x67, 0x22, 0xc2, 0x02, 0x0a, 0x2d, 0x50, 0x72, 0x6f, 0x6a, 0x65, 0x63, 0x74,
+	0x50, 0x6c, 0x75, 0x67, 0x69, 0x6e, 0x50, 0x6b, 0x67, 0x54, 0x6f, 0x48, 0x6f, 0x73, 0x74, 0x73,
+	0x41, 0x6e, 0x64, 0x41, 0x70, 0x70, 0x6c, 0x79, 0x53, 0x75, 0x62, 0x43, 0x6f, 0x6e, 0x66, 0x69,
+	0x67, 0x50, 0x61, 0x72, 0x61, 0x6d, 0x12, 0x26, 0x0a, 0x0f, 0x70, 0x6c, 0x75, 0x67, 0x69, 0x6e,
+	0x5f, 0x70, 0x6b, 0x67, 0x5f, 0x6e, 0x61, 0x6d, 0x65, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52,
+	0x0d, 0x70, 0x6c, 0x75, 0x67, 0x69, 0x6e, 0x50, 0x6b, 0x67, 0x4e, 0x61, 0x6d, 0x65, 0x12, 0x18,
+	0x0a, 0x07, 0x76, 0x65, 0x72, 0x73, 0x69, 0x6f, 0x6e, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52,
+	0x07, 0x76, 0x65, 0x72, 0x73, 0x69, 0x6f, 0x6e, 0x12, 0x4b, 0x0a, 0x15, 0x63, 0x75, 0x73, 0x74,
+	0x6f, 0x6d, 0x5f, 0x63, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x5f, 0x63, 0x6f, 0x6e, 0x74, 0x65, 0x78,
+	0x74, 0x18, 0x03, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x17, 0x2e, 0x67, 0x6f, 0x6f, 0x67, 0x6c, 0x65,
+	0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x75, 0x66, 0x2e, 0x53, 0x74, 0x72, 0x75, 0x63, 0x74,
+	0x52, 0x13, 0x63, 0x75, 0x73, 0x74, 0x6f, 0x6d, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x43, 0x6f,
+	0x6e, 0x74, 0x65, 0x78, 0x74, 0x12, 0x2c, 0x0a, 0x12, 0x70, 0x6c, 0x61, 0x63, 0x65, 0x6d, 0x65,
+	0x6e, 0x74, 0x5f, 0x68, 0x6f, 0x73, 0x74, 0x5f, 0x69, 0x64, 0x73, 0x18, 0x04, 0x20, 0x03, 0x28,
+	0x03, 0x52, 0x10, 0x70, 0x6c, 0x61, 0x63, 0x65, 0x6d, 0x65, 0x6e, 0x74, 0x48, 0x6f, 0x73, 0x74,
+	0x49, 0x64, 0x73, 0x12, 0x54, 0x0a, 0x17, 0x61, 0x70, 0x70, 0x6c, 0x79, 0x5f, 0x70, 0x6c, 0x75,
+	0x67, 0x69, 0x6e, 0x5f, 0x73, 0x75, 0x62, 0x5f, 0x63, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x18, 0x05,
+	0x20, 0x01, 0x28, 0x0b, 0x32, 0x1d, 0x2e, 0x76, 0x33, 0x2e, 0x41, 0x70, 0x70, 0x6c, 0x79, 0x50,
+	0x6c, 0x75, 0x67, 0x69, 0x6e, 0x53, 0x75, 0x62, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x50, 0x61,
+	0x72, 0x61, 0x6d, 0x52, 0x14, 0x61, 0x70, 0x70, 0x6c, 0x79, 0x50, 0x6c, 0x75, 0x67, 0x69, 0x6e,
+	0x53, 0x75, 0x62, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x22, 0x4f, 0x0a, 0x0a, 0x44, 0x65, 0x70,
 	0x6c, 0x6f, 0x79, 0x53, 0x70, 0x65, 0x63, 0x12, 0x12, 0x0a, 0x04, 0x74, 0x79, 0x70, 0x65, 0x18,
 	0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x04, 0x74, 0x79, 0x70, 0x65, 0x12, 0x2d, 0x0a, 0x05, 0x70,
 	0x61, 0x72, 0x61, 0x6d, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x17, 0x2e, 0x67, 0x6f, 0x6f,
@@ -4115,172 +4456,183 @@ func file_deploy_policy_proto_rawDescGZIP() []byte {
 	return file_deploy_policy_proto_rawDescData
 }
 
-var file_deploy_policy_proto_msgTypes = make([]protoimpl.MessageInfo, 51)
+var file_deploy_policy_proto_msgTypes = make([]protoimpl.MessageInfo, 55)
 var file_deploy_policy_proto_goTypes = []any{
-	(*DeployPolicyMeta)(nil),                          // 0: v3.DeployPolicyMeta
-	(*PluginConfigDetail)(nil),                        // 1: v3.PluginConfigDetail
-	(*SpecifyAgentParam)(nil),                         // 2: v3.SpecifyAgentParam
-	(*SpecifyProxyParam)(nil),                         // 3: v3.SpecifyProxyParam
-	(*SpecifyPluginParam)(nil),                        // 4: v3.SpecifyPluginParam
-	(*SpecifyPluginPkgParam)(nil),                     // 5: v3.SpecifyPluginPkgParam
-	(*ProjectPluginPkgToHostsParam)(nil),              // 6: v3.ProjectPluginPkgToHostsParam
-	(*ProjectPluginConfigTemplateToHostsParam)(nil),   // 7: v3.ProjectPluginConfigTemplateToHostsParam
-	(*SpecifyPluginSubConfigParam)(nil),               // 8: v3.SpecifyPluginSubConfigParam
-	(*SpecifyPluginSubConfigTemplateParam)(nil),       // 9: v3.SpecifyPluginSubConfigTemplateParam
-	(*DeploySpec)(nil),                                // 10: v3.DeploySpec
-	(*DeployPolicy)(nil),                              // 11: v3.DeployPolicy
-	(*DeployPolicyExactConditions)(nil),               // 12: v3.DeployPolicyExactConditions
-	(*DeployPolicyFuzzyConditions)(nil),               // 13: v3.DeployPolicyFuzzyConditions
-	(*DeployPolicyListReq)(nil),                       // 14: v3.DeployPolicyListReq
-	(*DeployPolicyListResp)(nil),                      // 15: v3.DeployPolicyListResp
-	(*DeployPolicyCreateReq)(nil),                     // 16: v3.DeployPolicyCreateReq
-	(*DeployPolicyCreateResp)(nil),                    // 17: v3.DeployPolicyCreateResp
-	(*DeployPolicyFields)(nil),                        // 18: v3.DeployPolicyFields
-	(*DeployPolicyUpdateReq)(nil),                     // 19: v3.DeployPolicyUpdateReq
-	(*DeployPolicyUpdateResp)(nil),                    // 20: v3.DeployPolicyUpdateResp
-	(*DeployPolicyExecuteReq)(nil),                    // 21: v3.DeployPolicyExecuteReq
-	(*DeployPolicyExecuteResp)(nil),                   // 22: v3.DeployPolicyExecuteResp
-	(*DeployPolicyPreviewReq)(nil),                    // 23: v3.DeployPolicyPreviewReq
-	(*DeployPolicyPreviewTarget)(nil),                 // 24: v3.DeployPolicyPreviewTarget
-	(*DeployPolicyTargetPreview)(nil),                 // 25: v3.DeployPolicyTargetPreview
-	(*DeployPolicySpecPreview)(nil),                   // 26: v3.DeployPolicySpecPreview
-	(*DeployPolicyPreviewResp)(nil),                   // 27: v3.DeployPolicyPreviewResp
-	(*DeployPolicyChildWorkflow)(nil),                 // 28: v3.DeployPolicyChildWorkflow
-	(*DeployPolicyWorkflowInfo)(nil),                  // 29: v3.DeployPolicyWorkflowInfo
-	(*DeployPolicyWorkflowExactConditions)(nil),       // 30: v3.DeployPolicyWorkflowExactConditions
-	(*DeployPolicyWorkflowListReq)(nil),               // 31: v3.DeployPolicyWorkflowListReq
-	(*DeployPolicyWorkflowListResp)(nil),              // 32: v3.DeployPolicyWorkflowListResp
-	(*DeployPolicyDistinctReq)(nil),                   // 33: v3.DeployPolicyDistinctReq
-	(*DeployPolicyDistinctResp)(nil),                  // 34: v3.DeployPolicyDistinctResp
-	(*OpenDeployPolicyListReq)(nil),                   // 35: v3.OpenDeployPolicyListReq
-	(*OpenDeployPolicyListResp)(nil),                  // 36: v3.OpenDeployPolicyListResp
-	(*OpenDeployPolicyPreviewReq)(nil),                // 37: v3.OpenDeployPolicyPreviewReq
-	(*OpenDeployPolicyPreviewResp)(nil),               // 38: v3.OpenDeployPolicyPreviewResp
-	(*OpenDeployPolicyWorkflowListReq)(nil),           // 39: v3.OpenDeployPolicyWorkflowListReq
-	(*OpenDeployPolicyWorkflowListResp)(nil),          // 40: v3.OpenDeployPolicyWorkflowListResp
-	(*DeployPolicyListResp_Data)(nil),                 // 41: v3.DeployPolicyListResp.Data
-	(*DeployPolicyCreateResp_Data)(nil),               // 42: v3.DeployPolicyCreateResp.Data
-	(*DeployPolicyUpdateResp_Data)(nil),               // 43: v3.DeployPolicyUpdateResp.Data
-	(*DeployPolicyExecuteResp_Data)(nil),              // 44: v3.DeployPolicyExecuteResp.Data
-	(*DeployPolicyPreviewTarget_Host)(nil),            // 45: v3.DeployPolicyPreviewTarget.Host
-	(*DeployPolicyPreviewTarget_ServiceInstance)(nil), // 46: v3.DeployPolicyPreviewTarget.ServiceInstance
-	(*DeployPolicyPreviewResp_Data)(nil),              // 47: v3.DeployPolicyPreviewResp.Data
-	(*DeployPolicyWorkflowListResp_Data)(nil),         // 48: v3.DeployPolicyWorkflowListResp.Data
-	(*DeployPolicyDistinctReq_DistinctField)(nil),     // 49: v3.DeployPolicyDistinctReq.DistinctField
-	(*DeployPolicyDistinctResp_Data)(nil),             // 50: v3.DeployPolicyDistinctResp.Data
-	(*structpb.Struct)(nil),                           // 51: google.protobuf.Struct
-	(*Scope)(nil),                                     // 52: v3.Scope
-	(*Page)(nil),                                      // 53: v3.Page
-	(*TimeRange)(nil),                                 // 54: v3.TimeRange
-	(*Error)(nil),                                     // 55: v3.Error
-	(*Permission)(nil),                                // 56: v3.Permission
+	(*DeployPolicyMeta)(nil),                              // 0: v3.DeployPolicyMeta
+	(*PluginConfigDetail)(nil),                            // 1: v3.PluginConfigDetail
+	(*SpecifyAgentParam)(nil),                             // 2: v3.SpecifyAgentParam
+	(*SpecifyProxyParam)(nil),                             // 3: v3.SpecifyProxyParam
+	(*SpecifyPluginParam)(nil),                            // 4: v3.SpecifyPluginParam
+	(*SpecifyPluginPkgParam)(nil),                         // 5: v3.SpecifyPluginPkgParam
+	(*ProjectPluginPkgToHostsParam)(nil),                  // 6: v3.ProjectPluginPkgToHostsParam
+	(*ProjectPluginConfigTemplateToHostsParam)(nil),       // 7: v3.ProjectPluginConfigTemplateToHostsParam
+	(*SpecifyPluginSubConfigParam)(nil),                   // 8: v3.SpecifyPluginSubConfigParam
+	(*SpecifyPluginSubConfigTemplateParam)(nil),           // 9: v3.SpecifyPluginSubConfigTemplateParam
+	(*PluginInfoFieldMapping)(nil),                        // 10: v3.PluginInfoFieldMapping
+	(*ApplyPluginSubConfigParam)(nil),                     // 11: v3.ApplyPluginSubConfigParam
+	(*SpecifyPluginPkgAndApplySubConfigParam)(nil),        // 12: v3.SpecifyPluginPkgAndApplySubConfigParam
+	(*ProjectPluginPkgToHostsAndApplySubConfigParam)(nil), // 13: v3.ProjectPluginPkgToHostsAndApplySubConfigParam
+	(*DeploySpec)(nil),                                    // 14: v3.DeploySpec
+	(*DeployPolicy)(nil),                                  // 15: v3.DeployPolicy
+	(*DeployPolicyExactConditions)(nil),                   // 16: v3.DeployPolicyExactConditions
+	(*DeployPolicyFuzzyConditions)(nil),                   // 17: v3.DeployPolicyFuzzyConditions
+	(*DeployPolicyListReq)(nil),                           // 18: v3.DeployPolicyListReq
+	(*DeployPolicyListResp)(nil),                          // 19: v3.DeployPolicyListResp
+	(*DeployPolicyCreateReq)(nil),                         // 20: v3.DeployPolicyCreateReq
+	(*DeployPolicyCreateResp)(nil),                        // 21: v3.DeployPolicyCreateResp
+	(*DeployPolicyFields)(nil),                            // 22: v3.DeployPolicyFields
+	(*DeployPolicyUpdateReq)(nil),                         // 23: v3.DeployPolicyUpdateReq
+	(*DeployPolicyUpdateResp)(nil),                        // 24: v3.DeployPolicyUpdateResp
+	(*DeployPolicyExecuteReq)(nil),                        // 25: v3.DeployPolicyExecuteReq
+	(*DeployPolicyExecuteResp)(nil),                       // 26: v3.DeployPolicyExecuteResp
+	(*DeployPolicyPreviewReq)(nil),                        // 27: v3.DeployPolicyPreviewReq
+	(*DeployPolicyPreviewTarget)(nil),                     // 28: v3.DeployPolicyPreviewTarget
+	(*DeployPolicyTargetPreview)(nil),                     // 29: v3.DeployPolicyTargetPreview
+	(*DeployPolicySpecPreview)(nil),                       // 30: v3.DeployPolicySpecPreview
+	(*DeployPolicyPreviewResp)(nil),                       // 31: v3.DeployPolicyPreviewResp
+	(*DeployPolicyChildWorkflow)(nil),                     // 32: v3.DeployPolicyChildWorkflow
+	(*DeployPolicyWorkflowInfo)(nil),                      // 33: v3.DeployPolicyWorkflowInfo
+	(*DeployPolicyWorkflowExactConditions)(nil),           // 34: v3.DeployPolicyWorkflowExactConditions
+	(*DeployPolicyWorkflowListReq)(nil),                   // 35: v3.DeployPolicyWorkflowListReq
+	(*DeployPolicyWorkflowListResp)(nil),                  // 36: v3.DeployPolicyWorkflowListResp
+	(*DeployPolicyDistinctReq)(nil),                       // 37: v3.DeployPolicyDistinctReq
+	(*DeployPolicyDistinctResp)(nil),                      // 38: v3.DeployPolicyDistinctResp
+	(*OpenDeployPolicyListReq)(nil),                       // 39: v3.OpenDeployPolicyListReq
+	(*OpenDeployPolicyListResp)(nil),                      // 40: v3.OpenDeployPolicyListResp
+	(*OpenDeployPolicyPreviewReq)(nil),                    // 41: v3.OpenDeployPolicyPreviewReq
+	(*OpenDeployPolicyPreviewResp)(nil),                   // 42: v3.OpenDeployPolicyPreviewResp
+	(*OpenDeployPolicyWorkflowListReq)(nil),               // 43: v3.OpenDeployPolicyWorkflowListReq
+	(*OpenDeployPolicyWorkflowListResp)(nil),              // 44: v3.OpenDeployPolicyWorkflowListResp
+	(*DeployPolicyListResp_Data)(nil),                     // 45: v3.DeployPolicyListResp.Data
+	(*DeployPolicyCreateResp_Data)(nil),                   // 46: v3.DeployPolicyCreateResp.Data
+	(*DeployPolicyUpdateResp_Data)(nil),                   // 47: v3.DeployPolicyUpdateResp.Data
+	(*DeployPolicyExecuteResp_Data)(nil),                  // 48: v3.DeployPolicyExecuteResp.Data
+	(*DeployPolicyPreviewTarget_Host)(nil),                // 49: v3.DeployPolicyPreviewTarget.Host
+	(*DeployPolicyPreviewTarget_ServiceInstance)(nil),     // 50: v3.DeployPolicyPreviewTarget.ServiceInstance
+	(*DeployPolicyPreviewResp_Data)(nil),                  // 51: v3.DeployPolicyPreviewResp.Data
+	(*DeployPolicyWorkflowListResp_Data)(nil),             // 52: v3.DeployPolicyWorkflowListResp.Data
+	(*DeployPolicyDistinctReq_DistinctField)(nil),         // 53: v3.DeployPolicyDistinctReq.DistinctField
+	(*DeployPolicyDistinctResp_Data)(nil),                 // 54: v3.DeployPolicyDistinctResp.Data
+	(*structpb.Struct)(nil),                               // 55: google.protobuf.Struct
+	(*Scope)(nil),                                         // 56: v3.Scope
+	(*Page)(nil),                                          // 57: v3.Page
+	(*TimeRange)(nil),                                     // 58: v3.TimeRange
+	(*Error)(nil),                                         // 59: v3.Error
+	(*Permission)(nil),                                    // 60: v3.Permission
 }
 var file_deploy_policy_proto_depIdxs = []int32{
-	51, // 0: v3.SpecifyPluginParam.custom_config_context:type_name -> google.protobuf.Struct
-	51, // 1: v3.SpecifyPluginPkgParam.custom_config_context:type_name -> google.protobuf.Struct
-	51, // 2: v3.ProjectPluginPkgToHostsParam.custom_config_context:type_name -> google.protobuf.Struct
+	55, // 0: v3.SpecifyPluginParam.custom_config_context:type_name -> google.protobuf.Struct
+	55, // 1: v3.SpecifyPluginPkgParam.custom_config_context:type_name -> google.protobuf.Struct
+	55, // 2: v3.ProjectPluginPkgToHostsParam.custom_config_context:type_name -> google.protobuf.Struct
 	1,  // 3: v3.ProjectPluginConfigTemplateToHostsParam.config_files_detail:type_name -> v3.PluginConfigDetail
-	51, // 4: v3.ProjectPluginConfigTemplateToHostsParam.custom_config_context:type_name -> google.protobuf.Struct
+	55, // 4: v3.ProjectPluginConfigTemplateToHostsParam.custom_config_context:type_name -> google.protobuf.Struct
 	1,  // 5: v3.SpecifyPluginSubConfigParam.config_files_detail:type_name -> v3.PluginConfigDetail
-	51, // 6: v3.SpecifyPluginSubConfigParam.custom_config_context:type_name -> google.protobuf.Struct
+	55, // 6: v3.SpecifyPluginSubConfigParam.custom_config_context:type_name -> google.protobuf.Struct
 	1,  // 7: v3.SpecifyPluginSubConfigTemplateParam.config_files_detail:type_name -> v3.PluginConfigDetail
-	51, // 8: v3.SpecifyPluginSubConfigTemplateParam.custom_config_context:type_name -> google.protobuf.Struct
-	51, // 9: v3.DeploySpec.param:type_name -> google.protobuf.Struct
-	0,  // 10: v3.DeployPolicy.meta:type_name -> v3.DeployPolicyMeta
-	10, // 11: v3.DeployPolicy.specs:type_name -> v3.DeploySpec
-	52, // 12: v3.DeployPolicy.scopes:type_name -> v3.Scope
-	53, // 13: v3.DeployPolicyListReq.page:type_name -> v3.Page
-	12, // 14: v3.DeployPolicyListReq.exact_include_conditions:type_name -> v3.DeployPolicyExactConditions
-	13, // 15: v3.DeployPolicyListReq.fuzzy_include_conditions:type_name -> v3.DeployPolicyFuzzyConditions
-	12, // 16: v3.DeployPolicyListReq.exact_exclude_conditions:type_name -> v3.DeployPolicyExactConditions
-	13, // 17: v3.DeployPolicyListReq.fuzzy_exclude_conditions:type_name -> v3.DeployPolicyFuzzyConditions
-	54, // 18: v3.DeployPolicyListReq.executed_time_range:type_name -> v3.TimeRange
-	55, // 19: v3.DeployPolicyListResp.error:type_name -> v3.Error
-	56, // 20: v3.DeployPolicyListResp.permission:type_name -> v3.Permission
-	41, // 21: v3.DeployPolicyListResp.data:type_name -> v3.DeployPolicyListResp.Data
-	10, // 22: v3.DeployPolicyCreateReq.specs:type_name -> v3.DeploySpec
-	52, // 23: v3.DeployPolicyCreateReq.scopes:type_name -> v3.Scope
-	55, // 24: v3.DeployPolicyCreateResp.error:type_name -> v3.Error
-	56, // 25: v3.DeployPolicyCreateResp.permission:type_name -> v3.Permission
-	42, // 26: v3.DeployPolicyCreateResp.data:type_name -> v3.DeployPolicyCreateResp.Data
-	11, // 27: v3.DeployPolicyUpdateReq.deploy_policies:type_name -> v3.DeployPolicy
-	18, // 28: v3.DeployPolicyUpdateReq.fields:type_name -> v3.DeployPolicyFields
-	55, // 29: v3.DeployPolicyUpdateResp.error:type_name -> v3.Error
-	56, // 30: v3.DeployPolicyUpdateResp.permission:type_name -> v3.Permission
-	43, // 31: v3.DeployPolicyUpdateResp.data:type_name -> v3.DeployPolicyUpdateResp.Data
-	55, // 32: v3.DeployPolicyExecuteResp.error:type_name -> v3.Error
-	56, // 33: v3.DeployPolicyExecuteResp.permission:type_name -> v3.Permission
-	44, // 34: v3.DeployPolicyExecuteResp.data:type_name -> v3.DeployPolicyExecuteResp.Data
-	45, // 35: v3.DeployPolicyPreviewTarget.host:type_name -> v3.DeployPolicyPreviewTarget.Host
-	46, // 36: v3.DeployPolicyPreviewTarget.service_instance:type_name -> v3.DeployPolicyPreviewTarget.ServiceInstance
-	24, // 37: v3.DeployPolicyTargetPreview.target:type_name -> v3.DeployPolicyPreviewTarget
-	10, // 38: v3.DeployPolicySpecPreview.spec:type_name -> v3.DeploySpec
-	25, // 39: v3.DeployPolicySpecPreview.results:type_name -> v3.DeployPolicyTargetPreview
-	55, // 40: v3.DeployPolicyPreviewResp.error:type_name -> v3.Error
-	56, // 41: v3.DeployPolicyPreviewResp.permission:type_name -> v3.Permission
-	47, // 42: v3.DeployPolicyPreviewResp.data:type_name -> v3.DeployPolicyPreviewResp.Data
-	28, // 43: v3.DeployPolicyWorkflowInfo.children:type_name -> v3.DeployPolicyChildWorkflow
-	53, // 44: v3.DeployPolicyWorkflowListReq.page:type_name -> v3.Page
-	30, // 45: v3.DeployPolicyWorkflowListReq.exact_include_conditions:type_name -> v3.DeployPolicyWorkflowExactConditions
-	54, // 46: v3.DeployPolicyWorkflowListReq.operate_time_range:type_name -> v3.TimeRange
-	55, // 47: v3.DeployPolicyWorkflowListResp.error:type_name -> v3.Error
-	56, // 48: v3.DeployPolicyWorkflowListResp.permission:type_name -> v3.Permission
-	48, // 49: v3.DeployPolicyWorkflowListResp.data:type_name -> v3.DeployPolicyWorkflowListResp.Data
-	49, // 50: v3.DeployPolicyDistinctReq.distinct_field:type_name -> v3.DeployPolicyDistinctReq.DistinctField
-	12, // 51: v3.DeployPolicyDistinctReq.exact_include_conditions:type_name -> v3.DeployPolicyExactConditions
-	13, // 52: v3.DeployPolicyDistinctReq.fuzzy_include_conditions:type_name -> v3.DeployPolicyFuzzyConditions
-	12, // 53: v3.DeployPolicyDistinctReq.exact_exclude_conditions:type_name -> v3.DeployPolicyExactConditions
-	13, // 54: v3.DeployPolicyDistinctReq.fuzzy_exclude_conditions:type_name -> v3.DeployPolicyFuzzyConditions
-	54, // 55: v3.DeployPolicyDistinctReq.executed_time_range:type_name -> v3.TimeRange
-	55, // 56: v3.DeployPolicyDistinctResp.error:type_name -> v3.Error
-	56, // 57: v3.DeployPolicyDistinctResp.permission:type_name -> v3.Permission
-	50, // 58: v3.DeployPolicyDistinctResp.data:type_name -> v3.DeployPolicyDistinctResp.Data
-	53, // 59: v3.OpenDeployPolicyListReq.page:type_name -> v3.Page
-	12, // 60: v3.OpenDeployPolicyListReq.exact_include_conditions:type_name -> v3.DeployPolicyExactConditions
-	13, // 61: v3.OpenDeployPolicyListReq.fuzzy_include_conditions:type_name -> v3.DeployPolicyFuzzyConditions
-	12, // 62: v3.OpenDeployPolicyListReq.exact_exclude_conditions:type_name -> v3.DeployPolicyExactConditions
-	13, // 63: v3.OpenDeployPolicyListReq.fuzzy_exclude_conditions:type_name -> v3.DeployPolicyFuzzyConditions
-	54, // 64: v3.OpenDeployPolicyListReq.executed_time_range:type_name -> v3.TimeRange
-	55, // 65: v3.OpenDeployPolicyListResp.error:type_name -> v3.Error
-	56, // 66: v3.OpenDeployPolicyListResp.permission:type_name -> v3.Permission
-	41, // 67: v3.OpenDeployPolicyListResp.data:type_name -> v3.DeployPolicyListResp.Data
-	55, // 68: v3.OpenDeployPolicyPreviewResp.error:type_name -> v3.Error
-	56, // 69: v3.OpenDeployPolicyPreviewResp.permission:type_name -> v3.Permission
-	47, // 70: v3.OpenDeployPolicyPreviewResp.data:type_name -> v3.DeployPolicyPreviewResp.Data
-	53, // 71: v3.OpenDeployPolicyWorkflowListReq.page:type_name -> v3.Page
-	30, // 72: v3.OpenDeployPolicyWorkflowListReq.exact_include_conditions:type_name -> v3.DeployPolicyWorkflowExactConditions
-	54, // 73: v3.OpenDeployPolicyWorkflowListReq.operate_time_range:type_name -> v3.TimeRange
-	55, // 74: v3.OpenDeployPolicyWorkflowListResp.error:type_name -> v3.Error
-	56, // 75: v3.OpenDeployPolicyWorkflowListResp.permission:type_name -> v3.Permission
-	48, // 76: v3.OpenDeployPolicyWorkflowListResp.data:type_name -> v3.DeployPolicyWorkflowListResp.Data
-	11, // 77: v3.DeployPolicyListResp.Data.items:type_name -> v3.DeployPolicy
-	26, // 78: v3.DeployPolicyPreviewResp.Data.items:type_name -> v3.DeployPolicySpecPreview
-	29, // 79: v3.DeployPolicyWorkflowListResp.Data.items:type_name -> v3.DeployPolicyWorkflowInfo
-	35, // 80: v3.OpenDeployPolicy.OpenDeployPolicyList:input_type -> v3.OpenDeployPolicyListReq
-	37, // 81: v3.OpenDeployPolicy.OpenDeployPolicyPreview:input_type -> v3.OpenDeployPolicyPreviewReq
-	39, // 82: v3.OpenDeployPolicy.OpenDeployPolicyWorkflowList:input_type -> v3.OpenDeployPolicyWorkflowListReq
-	33, // 83: v3.DeployPolicySvc.Distinct:input_type -> v3.DeployPolicyDistinctReq
-	14, // 84: v3.DeployPolicySvc.List:input_type -> v3.DeployPolicyListReq
-	16, // 85: v3.DeployPolicySvc.Create:input_type -> v3.DeployPolicyCreateReq
-	19, // 86: v3.DeployPolicySvc.Update:input_type -> v3.DeployPolicyUpdateReq
-	21, // 87: v3.DeployPolicySvc.Execute:input_type -> v3.DeployPolicyExecuteReq
-	23, // 88: v3.DeployPolicySvc.Preview:input_type -> v3.DeployPolicyPreviewReq
-	31, // 89: v3.DeployPolicySvc.WorkflowList:input_type -> v3.DeployPolicyWorkflowListReq
-	36, // 90: v3.OpenDeployPolicy.OpenDeployPolicyList:output_type -> v3.OpenDeployPolicyListResp
-	38, // 91: v3.OpenDeployPolicy.OpenDeployPolicyPreview:output_type -> v3.OpenDeployPolicyPreviewResp
-	40, // 92: v3.OpenDeployPolicy.OpenDeployPolicyWorkflowList:output_type -> v3.OpenDeployPolicyWorkflowListResp
-	34, // 93: v3.DeployPolicySvc.Distinct:output_type -> v3.DeployPolicyDistinctResp
-	15, // 94: v3.DeployPolicySvc.List:output_type -> v3.DeployPolicyListResp
-	17, // 95: v3.DeployPolicySvc.Create:output_type -> v3.DeployPolicyCreateResp
-	20, // 96: v3.DeployPolicySvc.Update:output_type -> v3.DeployPolicyUpdateResp
-	22, // 97: v3.DeployPolicySvc.Execute:output_type -> v3.DeployPolicyExecuteResp
-	27, // 98: v3.DeployPolicySvc.Preview:output_type -> v3.DeployPolicyPreviewResp
-	32, // 99: v3.DeployPolicySvc.WorkflowList:output_type -> v3.DeployPolicyWorkflowListResp
-	90, // [90:100] is the sub-list for method output_type
-	80, // [80:90] is the sub-list for method input_type
-	80, // [80:80] is the sub-list for extension type_name
-	80, // [80:80] is the sub-list for extension extendee
-	0,  // [0:80] is the sub-list for field type_name
+	55, // 8: v3.SpecifyPluginSubConfigTemplateParam.custom_config_context:type_name -> google.protobuf.Struct
+	1,  // 9: v3.ApplyPluginSubConfigParam.config_files_detail:type_name -> v3.PluginConfigDetail
+	55, // 10: v3.ApplyPluginSubConfigParam.custom_config_context:type_name -> google.protobuf.Struct
+	10, // 11: v3.ApplyPluginSubConfigParam.plugin_info_field_mapping:type_name -> v3.PluginInfoFieldMapping
+	55, // 12: v3.SpecifyPluginPkgAndApplySubConfigParam.custom_config_context:type_name -> google.protobuf.Struct
+	11, // 13: v3.SpecifyPluginPkgAndApplySubConfigParam.apply_plugin_sub_config:type_name -> v3.ApplyPluginSubConfigParam
+	55, // 14: v3.ProjectPluginPkgToHostsAndApplySubConfigParam.custom_config_context:type_name -> google.protobuf.Struct
+	11, // 15: v3.ProjectPluginPkgToHostsAndApplySubConfigParam.apply_plugin_sub_config:type_name -> v3.ApplyPluginSubConfigParam
+	55, // 16: v3.DeploySpec.param:type_name -> google.protobuf.Struct
+	0,  // 17: v3.DeployPolicy.meta:type_name -> v3.DeployPolicyMeta
+	14, // 18: v3.DeployPolicy.specs:type_name -> v3.DeploySpec
+	56, // 19: v3.DeployPolicy.scopes:type_name -> v3.Scope
+	57, // 20: v3.DeployPolicyListReq.page:type_name -> v3.Page
+	16, // 21: v3.DeployPolicyListReq.exact_include_conditions:type_name -> v3.DeployPolicyExactConditions
+	17, // 22: v3.DeployPolicyListReq.fuzzy_include_conditions:type_name -> v3.DeployPolicyFuzzyConditions
+	16, // 23: v3.DeployPolicyListReq.exact_exclude_conditions:type_name -> v3.DeployPolicyExactConditions
+	17, // 24: v3.DeployPolicyListReq.fuzzy_exclude_conditions:type_name -> v3.DeployPolicyFuzzyConditions
+	58, // 25: v3.DeployPolicyListReq.executed_time_range:type_name -> v3.TimeRange
+	59, // 26: v3.DeployPolicyListResp.error:type_name -> v3.Error
+	60, // 27: v3.DeployPolicyListResp.permission:type_name -> v3.Permission
+	45, // 28: v3.DeployPolicyListResp.data:type_name -> v3.DeployPolicyListResp.Data
+	14, // 29: v3.DeployPolicyCreateReq.specs:type_name -> v3.DeploySpec
+	56, // 30: v3.DeployPolicyCreateReq.scopes:type_name -> v3.Scope
+	59, // 31: v3.DeployPolicyCreateResp.error:type_name -> v3.Error
+	60, // 32: v3.DeployPolicyCreateResp.permission:type_name -> v3.Permission
+	46, // 33: v3.DeployPolicyCreateResp.data:type_name -> v3.DeployPolicyCreateResp.Data
+	15, // 34: v3.DeployPolicyUpdateReq.deploy_policies:type_name -> v3.DeployPolicy
+	22, // 35: v3.DeployPolicyUpdateReq.fields:type_name -> v3.DeployPolicyFields
+	59, // 36: v3.DeployPolicyUpdateResp.error:type_name -> v3.Error
+	60, // 37: v3.DeployPolicyUpdateResp.permission:type_name -> v3.Permission
+	47, // 38: v3.DeployPolicyUpdateResp.data:type_name -> v3.DeployPolicyUpdateResp.Data
+	59, // 39: v3.DeployPolicyExecuteResp.error:type_name -> v3.Error
+	60, // 40: v3.DeployPolicyExecuteResp.permission:type_name -> v3.Permission
+	48, // 41: v3.DeployPolicyExecuteResp.data:type_name -> v3.DeployPolicyExecuteResp.Data
+	49, // 42: v3.DeployPolicyPreviewTarget.host:type_name -> v3.DeployPolicyPreviewTarget.Host
+	50, // 43: v3.DeployPolicyPreviewTarget.service_instance:type_name -> v3.DeployPolicyPreviewTarget.ServiceInstance
+	28, // 44: v3.DeployPolicyTargetPreview.target:type_name -> v3.DeployPolicyPreviewTarget
+	14, // 45: v3.DeployPolicySpecPreview.spec:type_name -> v3.DeploySpec
+	29, // 46: v3.DeployPolicySpecPreview.results:type_name -> v3.DeployPolicyTargetPreview
+	59, // 47: v3.DeployPolicyPreviewResp.error:type_name -> v3.Error
+	60, // 48: v3.DeployPolicyPreviewResp.permission:type_name -> v3.Permission
+	51, // 49: v3.DeployPolicyPreviewResp.data:type_name -> v3.DeployPolicyPreviewResp.Data
+	32, // 50: v3.DeployPolicyWorkflowInfo.children:type_name -> v3.DeployPolicyChildWorkflow
+	57, // 51: v3.DeployPolicyWorkflowListReq.page:type_name -> v3.Page
+	34, // 52: v3.DeployPolicyWorkflowListReq.exact_include_conditions:type_name -> v3.DeployPolicyWorkflowExactConditions
+	58, // 53: v3.DeployPolicyWorkflowListReq.operate_time_range:type_name -> v3.TimeRange
+	59, // 54: v3.DeployPolicyWorkflowListResp.error:type_name -> v3.Error
+	60, // 55: v3.DeployPolicyWorkflowListResp.permission:type_name -> v3.Permission
+	52, // 56: v3.DeployPolicyWorkflowListResp.data:type_name -> v3.DeployPolicyWorkflowListResp.Data
+	53, // 57: v3.DeployPolicyDistinctReq.distinct_field:type_name -> v3.DeployPolicyDistinctReq.DistinctField
+	16, // 58: v3.DeployPolicyDistinctReq.exact_include_conditions:type_name -> v3.DeployPolicyExactConditions
+	17, // 59: v3.DeployPolicyDistinctReq.fuzzy_include_conditions:type_name -> v3.DeployPolicyFuzzyConditions
+	16, // 60: v3.DeployPolicyDistinctReq.exact_exclude_conditions:type_name -> v3.DeployPolicyExactConditions
+	17, // 61: v3.DeployPolicyDistinctReq.fuzzy_exclude_conditions:type_name -> v3.DeployPolicyFuzzyConditions
+	58, // 62: v3.DeployPolicyDistinctReq.executed_time_range:type_name -> v3.TimeRange
+	59, // 63: v3.DeployPolicyDistinctResp.error:type_name -> v3.Error
+	60, // 64: v3.DeployPolicyDistinctResp.permission:type_name -> v3.Permission
+	54, // 65: v3.DeployPolicyDistinctResp.data:type_name -> v3.DeployPolicyDistinctResp.Data
+	57, // 66: v3.OpenDeployPolicyListReq.page:type_name -> v3.Page
+	16, // 67: v3.OpenDeployPolicyListReq.exact_include_conditions:type_name -> v3.DeployPolicyExactConditions
+	17, // 68: v3.OpenDeployPolicyListReq.fuzzy_include_conditions:type_name -> v3.DeployPolicyFuzzyConditions
+	16, // 69: v3.OpenDeployPolicyListReq.exact_exclude_conditions:type_name -> v3.DeployPolicyExactConditions
+	17, // 70: v3.OpenDeployPolicyListReq.fuzzy_exclude_conditions:type_name -> v3.DeployPolicyFuzzyConditions
+	58, // 71: v3.OpenDeployPolicyListReq.executed_time_range:type_name -> v3.TimeRange
+	59, // 72: v3.OpenDeployPolicyListResp.error:type_name -> v3.Error
+	60, // 73: v3.OpenDeployPolicyListResp.permission:type_name -> v3.Permission
+	45, // 74: v3.OpenDeployPolicyListResp.data:type_name -> v3.DeployPolicyListResp.Data
+	59, // 75: v3.OpenDeployPolicyPreviewResp.error:type_name -> v3.Error
+	60, // 76: v3.OpenDeployPolicyPreviewResp.permission:type_name -> v3.Permission
+	51, // 77: v3.OpenDeployPolicyPreviewResp.data:type_name -> v3.DeployPolicyPreviewResp.Data
+	57, // 78: v3.OpenDeployPolicyWorkflowListReq.page:type_name -> v3.Page
+	34, // 79: v3.OpenDeployPolicyWorkflowListReq.exact_include_conditions:type_name -> v3.DeployPolicyWorkflowExactConditions
+	58, // 80: v3.OpenDeployPolicyWorkflowListReq.operate_time_range:type_name -> v3.TimeRange
+	59, // 81: v3.OpenDeployPolicyWorkflowListResp.error:type_name -> v3.Error
+	60, // 82: v3.OpenDeployPolicyWorkflowListResp.permission:type_name -> v3.Permission
+	52, // 83: v3.OpenDeployPolicyWorkflowListResp.data:type_name -> v3.DeployPolicyWorkflowListResp.Data
+	15, // 84: v3.DeployPolicyListResp.Data.items:type_name -> v3.DeployPolicy
+	30, // 85: v3.DeployPolicyPreviewResp.Data.items:type_name -> v3.DeployPolicySpecPreview
+	33, // 86: v3.DeployPolicyWorkflowListResp.Data.items:type_name -> v3.DeployPolicyWorkflowInfo
+	39, // 87: v3.OpenDeployPolicy.OpenDeployPolicyList:input_type -> v3.OpenDeployPolicyListReq
+	41, // 88: v3.OpenDeployPolicy.OpenDeployPolicyPreview:input_type -> v3.OpenDeployPolicyPreviewReq
+	43, // 89: v3.OpenDeployPolicy.OpenDeployPolicyWorkflowList:input_type -> v3.OpenDeployPolicyWorkflowListReq
+	37, // 90: v3.DeployPolicySvc.Distinct:input_type -> v3.DeployPolicyDistinctReq
+	18, // 91: v3.DeployPolicySvc.List:input_type -> v3.DeployPolicyListReq
+	20, // 92: v3.DeployPolicySvc.Create:input_type -> v3.DeployPolicyCreateReq
+	23, // 93: v3.DeployPolicySvc.Update:input_type -> v3.DeployPolicyUpdateReq
+	25, // 94: v3.DeployPolicySvc.Execute:input_type -> v3.DeployPolicyExecuteReq
+	27, // 95: v3.DeployPolicySvc.Preview:input_type -> v3.DeployPolicyPreviewReq
+	35, // 96: v3.DeployPolicySvc.WorkflowList:input_type -> v3.DeployPolicyWorkflowListReq
+	40, // 97: v3.OpenDeployPolicy.OpenDeployPolicyList:output_type -> v3.OpenDeployPolicyListResp
+	42, // 98: v3.OpenDeployPolicy.OpenDeployPolicyPreview:output_type -> v3.OpenDeployPolicyPreviewResp
+	44, // 99: v3.OpenDeployPolicy.OpenDeployPolicyWorkflowList:output_type -> v3.OpenDeployPolicyWorkflowListResp
+	38, // 100: v3.DeployPolicySvc.Distinct:output_type -> v3.DeployPolicyDistinctResp
+	19, // 101: v3.DeployPolicySvc.List:output_type -> v3.DeployPolicyListResp
+	21, // 102: v3.DeployPolicySvc.Create:output_type -> v3.DeployPolicyCreateResp
+	24, // 103: v3.DeployPolicySvc.Update:output_type -> v3.DeployPolicyUpdateResp
+	26, // 104: v3.DeployPolicySvc.Execute:output_type -> v3.DeployPolicyExecuteResp
+	31, // 105: v3.DeployPolicySvc.Preview:output_type -> v3.DeployPolicyPreviewResp
+	36, // 106: v3.DeployPolicySvc.WorkflowList:output_type -> v3.DeployPolicyWorkflowListResp
+	97, // [97:107] is the sub-list for method output_type
+	87, // [87:97] is the sub-list for method input_type
+	87, // [87:87] is the sub-list for extension type_name
+	87, // [87:87] is the sub-list for extension extendee
+	0,  // [0:87] is the sub-list for field type_name
 }
 
 func init() { file_deploy_policy_proto_init() }
@@ -4289,18 +4641,18 @@ func file_deploy_policy_proto_init() {
 		return
 	}
 	file_common_proto_init()
-	file_deploy_policy_proto_msgTypes[21].OneofWrappers = []any{}
-	file_deploy_policy_proto_msgTypes[23].OneofWrappers = []any{}
-	file_deploy_policy_proto_msgTypes[37].OneofWrappers = []any{}
-	file_deploy_policy_proto_msgTypes[42].OneofWrappers = []any{}
-	file_deploy_policy_proto_msgTypes[43].OneofWrappers = []any{}
+	file_deploy_policy_proto_msgTypes[25].OneofWrappers = []any{}
+	file_deploy_policy_proto_msgTypes[27].OneofWrappers = []any{}
+	file_deploy_policy_proto_msgTypes[41].OneofWrappers = []any{}
+	file_deploy_policy_proto_msgTypes[46].OneofWrappers = []any{}
+	file_deploy_policy_proto_msgTypes[47].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_deploy_policy_proto_rawDesc), len(file_deploy_policy_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   51,
+			NumMessages:   55,
 			NumExtensions: 0,
 			NumServices:   2,
 		},

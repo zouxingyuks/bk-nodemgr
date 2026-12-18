@@ -255,7 +255,33 @@ type ComposeProjectedPluginSubConfigsParam struct {
 	Operator          string
 	DeployPolicyIDs   []int64
 	PluginDeployments []*PluginDeployment
-	SourceOperation   PluginSubConfigSourceOperation
+	// SourceOperation applies to all sources when SourceOperations is empty.
+	SourceOperation PluginSubConfigSourceOperation
+	// SourceOperations follows PluginDeployments order and is mutually exclusive with SourceOperation.
+	// When provided, every source must have an explicit operation, including none.
+	SourceOperations []PluginSubConfigSourceOperation
+}
+
+// ValidatePluginSubConfigSourceOperations checks unified or per-source operation selection.
+func ValidatePluginSubConfigSourceOperations(unified PluginSubConfigSourceOperation,
+	operations []PluginSubConfigSourceOperation, sourceCount int) error {
+
+	if len(operations) == 0 {
+		return unified.Validate()
+	}
+	if unified != "" {
+		return fmt.Errorf("source_operation and source_operations are mutually exclusive")
+	}
+	if len(operations) != sourceCount {
+		return fmt.Errorf("source_operations count(%d) does not match source count(%d)", len(operations), sourceCount)
+	}
+	for index, oper := range operations {
+		if err := oper.Validate(); err != nil {
+			return fmt.Errorf("invalid source operation at index(%d): %w", index, err)
+		}
+	}
+
+	return nil
 }
 
 // RemovePluginSubConfigParam define the param of LaunchRemovePluginSubConfig.

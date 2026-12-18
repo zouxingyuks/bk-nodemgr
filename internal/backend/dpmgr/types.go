@@ -32,6 +32,7 @@ type DeployUnit struct {
 
 // AnalyzeParams defines the parameters for analyze method.
 type AnalyzeParams struct {
+	specIndex      int
 	DeployPolicyID int64
 	Spec           *types.DeploySpec
 	Targets        []*types.Target
@@ -47,12 +48,20 @@ type ChangeTask struct {
 
 	// specIndex is the zero-based index in the original policy, even when Spec is rewritten.
 	specIndex int
+
+	// composition carries the source operation and generated target declaration together.
+	composition *compositionTask
 }
 
 // ChangeAction defines the change action.
 type ChangeAction string
 
 const (
+	// ChangeActionComposePluginSubConfig prepares a source and applies its target declaration.
+	ChangeActionComposePluginSubConfig ChangeAction = "compose_plugin_sub_config"
+	// ChangeActionComposeProjectedPluginSubConfigs prepares one execution host's sources as a batch.
+	ChangeActionComposeProjectedPluginSubConfigs ChangeAction = "compose_projected_plugin_sub_configs"
+
 	// ChangeActionPluginInstall plugin install.
 	ChangeActionPluginInstall ChangeAction = "plugin_install"
 	// ChangeActionPluginUninstall plugin uninstall.
